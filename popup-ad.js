@@ -376,8 +376,6 @@ function renderSkippableAd(container, ad) {
 }
 
 
-// Create a new snowflake every 150ms
-setInterval(createSnowflake, 150);
 
 // ===== UTILS =====
 function escapeHtml(text) {
