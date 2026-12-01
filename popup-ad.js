@@ -375,8 +375,6 @@ function renderSkippableAd(container, ad) {
   container.addEventListener('click', (e) => e.stopPropagation());
 }
 
-
-
 // ===== UTILS =====
 function escapeHtml(text) {
   const div = document.createElement('div');
