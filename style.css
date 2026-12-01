@@ -3239,3 +3239,22 @@ CONVERTER NEW LAYOUT - Button below first input
     margin: 4px 0;
   }
 }
+.snowflake {
+    position: fixed;
+    top: -10%;
+    z-index: 9999;
+    pointer-events: none; /* Prevents snowflakes from blocking clicks */
+    color: #fff;
+    user-select: none;
+    animation: fall linear forwards;
+    text-shadow: 0 0 5px rgba(0, 0, 0, 0.3); /* Subtle shadow so white snow is visible on light backgrounds */
+}
+
+@keyframes fall {
+    0% {
+        transform: translateY(0) rotate(0deg);
+    }
+    100% {
+        transform: translateY(110vh) rotate(360deg);
+    }
+}
