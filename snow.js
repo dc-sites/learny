@@ -1,18 +1,16 @@
-// Lightweight background snowfall animation effect
-document.addEventListener("DOMContentLoaded", () => {
-    const snowflakeCount = 45;
-    for (let i = 0; i < snowflakeCount; i++) {
-        const snowflake = document.createElement("div");
-        snowflake.classList.add("snowflake");
-        
-        const size = Math.random() * 5 + 3 + "px";
-        snowflake.style.width = size;
-        snowflake.style.height = size;
-        
-        snowflake.style.left = Math.random() * 100 + "vw";
-        snowflake.style.animationDuration = Math.random() * 5 + 5 + "s";
-        snowflake.style.animationDelay = Math.random() * 5 + "s";
-        
+document.addEventListener('DOMContentLoaded', () => {
+function createSnowflake() {
+        const snowflake = document.createElement('div');
+        snowflake.classList.add('snowflake');
+        snowflake.innerHTML = '❄';
+        snowflake.style.left = Math.random() * 100 + 'vw';
+        snowflake.style.animationDuration = Math.random() * 5 + 5 + 's';
+        snowflake.style.fontSize = Math.random() * 15 + 10 + 'px';
+        snowflake.style.opacity = Math.random() * 0.6 + 0.2;
         document.body.appendChild(snowflake);
+        setTimeout(() => snowflake.remove(), 10000);
+    }
+    setInterval(createSnowflake, 150);
+     });
     }
 });
