@@ -3258,3 +3258,19 @@ CONVERTER NEW LAYOUT - Button below first input
         transform: translateY(110vh) rotate(360deg);
     }
 }
+.snowflake {
+  position: fixed;
+  top: -10px;
+  color: #fff; /* Change to #ccc or any color you prefer */
+  user-select: none;
+  z-index: 9998; /* Below popups, but above normal content */
+  pointer-events: none; /* Lets clicks pass through the snowflakes */
+  animation-name: fall;
+  animation-timing-function: linear;
+}
+
+@keyframes fall {
+  to {
+    transform: translateY(105vh);
+  }
+}
