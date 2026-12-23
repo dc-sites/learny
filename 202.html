@@ -1320,7 +1320,6 @@
                     wrapCanvasText(
                         ctx,
                         'May the New Year bring you fresh opportunities, big milestones, and everything you have been working toward. Good Luck on Your 2027 Goal!',
-                        '- Team of Learny App',
                         leftPad,
                         blessingY,
                         isSquare ? 520 : 680,
@@ -1415,8 +1414,8 @@
                     selectedFormat = btn.dataset.format || 'landscape';
                     formatBtns.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
                     previewBadgeText.textContent = selectedFormat === 'square'
-                        ? 'Live Preview (1080 x 1080)'
-                        : 'Live Preview (1200 x 675)';
+                        ? 'Live Preview'
+                        : 'Live Preview';
                     renderWishCardCanvas();
                 });
             });
@@ -1455,7 +1454,7 @@
                     if (canShareFiles) {
                         try {
                             await navigator.share({
-                                title: 'Happy New Year 2027 | Learny.study',
+                                title: 'Happy New Year 2027 | Learny App',
                                 text: msg,
                                 files: [file]
                             });
