@@ -773,9 +773,11 @@
                     hCtx.fillStyle = lineGrad;
                     hCtx.fillRect(textX, yearY + 12, Math.min(180, maxTextW), 3);
 
+                    hCtx.globalAlpha = 0.7;
                     hCtx.fillStyle = '#FFFFFF';
                     hCtx.font = '700 ' + fromSize + 'px Inter, sans-serif';
                     hCtx.fillText('From Learny App', textX, yearY + 12 + fromSize + 14);
+                    hCtx.globalAlpha = 1;
                     hCtx.restore();
 
                     // Ocean & city skyline
