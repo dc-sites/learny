@@ -991,8 +991,8 @@
             const studioFeedback = document.getElementById('studioFeedback');
             const previewBadgeText = document.getElementById('previewBadgeText');
 
-            const DEFAULT_NAME = 'Kavindi Perera';
-            const DEFAULT_GOAL = 'Master AI & Software Engineering and build impactful real-world applications.';
+            const DEFAULT_NAME = 'Your Name';
+            const DEFAULT_GOAL = 'Your Goal';
 
             let selectedTheme = 'dark';
             let selectedFormat = 'landscape';
@@ -1180,7 +1180,7 @@
                 ctx.fillStyle = palette.pillText;
                 ctx.font = '700 13px "Plus Jakarta Sans", Inter, sans-serif';
                 ctx.textAlign = 'center';
-                ctx.fillText('LearnyAI 2027', cx, badgeY + 19.5);
+                ctx.fillText('LearnyAI', cx, badgeY + 19.5);
 
                 ctx.restore();
             }
@@ -1246,11 +1246,11 @@
                     ctx.textAlign = 'left';
                     ctx.fillStyle = palette.textPrimary;
                     ctx.font = '800 26px "Plus Jakarta Sans", Inter, sans-serif';
-                    ctx.fillText('Learny.study', 146, 88);
+                    ctx.fillText('Learny App', 146, 88);
 
                     ctx.fillStyle = palette.goldLight;
                     ctx.font = '600 13px Inter, sans-serif';
-                    ctx.fillText('WWW.LEARNY.STUDY  |  2027 NEW YEAR PLEDGE', 146, 110);
+                    ctx.fillText('WWW.LEARNY.STUDY  |  2027 NEW YEAR CARD', 146, 110);
 
                     ctx.fillStyle = palette.editionBg;
                     ctx.strokeStyle = palette.plaqueBorder;
@@ -1262,7 +1262,7 @@
                     ctx.fillStyle = palette.gold;
                     ctx.font = '700 13px Inter, sans-serif';
                     ctx.textAlign = 'center';
-                    ctx.fillText('EDITION 2027', W - 147, 92);
+                    ctx.fillText('EDITION - 2027', W - 147, 92);
 
                     ctx.textAlign = 'left';
                     const leftPad = 68;
@@ -1319,7 +1319,7 @@
                     ctx.font = isSquare ? '400 22px Inter, sans-serif' : '400 18.5px Inter, sans-serif';
                     wrapCanvasText(
                         ctx,
-                        'May every study session in 2027 bring clarity, resilience, and extraordinary breakthroughs. LearnyAI and the Learny.study community are cheering you on.',
+                        'May the New Year bring you fresh opportunities, big milestones, and everything you have been working toward. Good Luck on Your 2027 Goal!',
                         leftPad,
                         blessingY,
                         isSquare ? 520 : 680,
@@ -1348,7 +1348,7 @@
                     ctx.textAlign = 'right';
                     ctx.fillStyle = palette.goldLight;
                     ctx.font = '600 15px Inter, sans-serif';
-                    ctx.fillText('Powered by LearnyAI  |  2027', W - leftPad, H - 48);
+                    ctx.fillText('Powered by Learny App  |  2027', W - leftPad, H - 48);
                 } catch (err) {
                     console.warn('Wish card render warning:', err);
                 }
@@ -1414,8 +1414,8 @@
                     selectedFormat = btn.dataset.format || 'landscape';
                     formatBtns.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
                     previewBadgeText.textContent = selectedFormat === 'square'
-                        ? 'Live High-Res Canvas Preview (1080 x 1080 PNG)'
-                        : 'Live High-Res Canvas Preview (1200 x 675 PNG)';
+                        ? 'Live Preview (1080 x 1080)'
+                        : 'Live Preview (1200 x 675)';
                     renderWishCardCanvas();
                 });
             });
