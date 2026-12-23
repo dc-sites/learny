@@ -1,0 +1,1512 @@
+
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2027 | Learny.study (www.learny.study)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif'],
+                        display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+                    }
+                }
+            }
+        };
+    </script>
+    <style>
+        /* Top landscape hero container */
+        .hero-landscape {
+            position: relative;
+            width: 100%;
+            height: 68vh;
+            min-height: 460px;
+            max-height: 800px;
+            overflow: hidden;
+            background-color: #050714;
+        }
+
+        #heroSkylineCanvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            cursor: crosshair;
+            touch-action: manipulation;
+        }
+
+        .hero-scrim {
+            background: linear-gradient(
+                180deg,
+                rgba(5, 7, 20, 0.88) 0%,
+                rgba(15, 10, 38, 0.72) 55%,
+                rgba(5, 7, 20, 0.22) 100%
+            );
+        }
+
+        @media (min-width: 768px) {
+            .hero-scrim {
+                background: linear-gradient(
+                    90deg,
+                    rgba(5, 7, 20, 0.90) 0%,
+                    rgba(15, 10, 38, 0.70) 44%,
+                    rgba(5, 7, 20, 0.10) 100%
+                );
+            }
+        }
+
+        .hero-bottom-blend {
+            background: linear-gradient(
+                180deg,
+                rgba(250, 249, 255, 0) 0%,
+                rgba(250, 249, 255, 0.72) 72%,
+                #FAF9FF 100%
+            );
+        }
+
+        .studio-card {
+            background: #FFFFFF;
+            border: 1px solid #E9D5FF;
+            box-shadow: 0 18px 40px -18px rgba(76, 29, 149, 0.14);
+        }
+
+        .theme-btn[aria-pressed="true"] {
+            background-color: #6B21A8;
+            color: #FFFFFF;
+            border-color: #6B21A8;
+            box-shadow: 0 4px 12px rgba(107, 33, 168, 0.25);
+        }
+
+        .format-btn[aria-pressed="true"] {
+            background-color: #4C1D95;
+            color: #FFFFFF;
+            border-color: #4C1D95;
+        }
+    </style>
+</head>
+<body class="bg-[#FAF9FF] text-slate-900 antialiased selection:bg-purple-200 selection:text-purple-950">
+
+    <!-- ===================================================================== -->
+    <!-- 1. TOP LANDSCAPE HERO: COLOMBO SKYLINE & LOTUS TOWER LED ANIMATION    -->
+    <!-- ===================================================================== -->
+    <header id="top" class="hero-landscape">
+        <canvas id="heroSkylineCanvas" aria-label="Colombo night skyline and Nelum Kuluna Lotus Tower 2027 light show"></canvas>
+
+        <!-- Readability scrims -->
+        <div class="hero-scrim pointer-events-none absolute inset-0 z-10"></div>
+        <div class="hero-bottom-blend pointer-events-none absolute inset-x-0 bottom-0 h-20 z-10"></div>
+
+        <!-- Responsive Top Navigation Bar -->
+        <nav class="absolute top-0 inset-x-0 z-20 max-w-7xl mx-auto px-4 sm:px-8 py-4 flex items-center justify-between gap-3">
+            <a href="https://www.learny.study" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 group focus:outline-none">
+                <div class="w-11 h-11 rounded-full bg-white p-0.5 shadow-lg ring-2 ring-purple-400/50 overflow-hidden shrink-0">
+                    <img
+                        src="https://i.postimg.cc/T3xZjqkJ/cropped-circle-image-(9).png"
+                        alt="Learny.study Logo"
+                        class="w-full h-full object-cover rounded-full"
+                        onerror="this.style.display='none';this.nextElementSibling.style.display='block';"
+                    />
+                    <svg class="hidden w-full h-full" viewBox="0 0 100 100" aria-hidden="true">
+                        <circle cx="50" cy="50" r="48" fill="#FFFFFF" />
+                        <path d="M50 14L81 31L50 48L19 31L50 14Z" fill="#6B21A8" />
+                        <path d="M34 40L50 49L66 40L74 62C64 74 56 84 51.5 92V68A12 12 0 1 0 48.5 68V92C44 84 36 74 26 62L34 40Z" fill="#6B21A8" />
+                    </svg>
+                </div>
+                <div class="leading-tight">
+                    <span class="block font-display text-base sm:text-xl font-extrabold tracking-tight text-white">Learny.study</span>
+                    <span class="block text-[11px] font-medium tracking-wide text-purple-200/90">www.learny.study</span>
+                </div>
+            </a>
+
+            <div class="flex items-center gap-2 sm:gap-3">
+                <a href="#wish-card-studio" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-sm font-semibold text-white bg-white/10 hover:bg-white/20 border border-white/20 backdrop-blur-md transition-colors">
+                    <svg class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <rect x="3" y="4" width="18" height="16" rx="2.5" />
+                        <path stroke-linecap="round" d="M7 9h10M7 13h6" />
+                    </svg>
+                    <span>Create 2027 Card</span>
+                </a>
+                <button id="btnDownloadHtml" type="button" class="inline-flex items-center gap-2 px-3.5 sm:px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-purple-950 bg-white hover:bg-purple-50 shadow-lg transition-colors">
+                    <svg class="w-4 h-4 text-purple-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4" />
+                    </svg>
+                    <span>Download 2027.html</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Hero Overlay Content (Left-Aligned) -->
+        <div class="relative z-20 max-w-7xl mx-auto h-full px-4 sm:px-8 flex items-start md:items-center pointer-events-none">
+            <div class="max-w-xl pt-24 sm:pt-28 md:pt-10 pointer-events-auto">
+                <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-purple-950/80 border border-purple-400/35 text-purple-100 text-xs font-semibold tracking-wide uppercase mb-4 backdrop-blur-md">
+                    <span id="heroModeIndicator" class="w-2 h-2 rounded-full bg-pink-400"></span>
+                    <span id="heroModeText">Tower LED Show: Classic Lotus</span>
+                </div>
+
+                <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight text-white leading-[1.08] mb-3">
+                    Happy New Year <span class="text-amber-400">2027</span>
+                </h1>
+
+                <p class="text-sm sm:text-base lg:text-lg text-slate-200 leading-relaxed mb-6 max-w-lg">
+                    Warmest wishes from <strong class="text-white font-semibold">Learny.study</strong>. May 2027 illuminate your academic path with deep focus, landmark achievements, and confidence in every goal you pursue.
+                </p>
+
+                <div class="flex flex-wrap items-center gap-3">
+                    <a href="#wish-card-studio" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl text-sm font-semibold text-white bg-purple-700 hover:bg-purple-600 shadow-lg shadow-purple-950/50 border border-purple-400/30 transition-all">
+                        <svg class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l1.8 5.4L19.2 10l-5.4 1.8L12 17.2l-1.8-5.4L4.8 10l5.4-1.8L12 3z" />
+                        </svg>
+                        <span>Personalize 2027 Wish Card</span>
+                    </a>
+
+                    <button id="btnLaunchFirework" type="button" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl text-sm font-medium text-purple-100 bg-slate-900/65 hover:bg-slate-900/85 border border-white/15 backdrop-blur-md transition-colors">
+                        <svg class="w-4 h-4 text-amber-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83" />
+                        </svg>
+                        <span>Celebrate Sky</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- ===================================================================== -->
+    <!-- 2. 2027 GOAL & BEST WISH CARD GENERATOR STUDIO                        -->
+    <!-- ===================================================================== -->
+    <main id="wish-card-studio" class="max-w-7xl mx-auto px-4 sm:px-8 py-12 sm:py-16">
+        <div class="mb-8">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-100 text-purple-900 text-xs font-semibold tracking-wide uppercase mb-3">
+                <svg class="w-3.5 h-3.5 text-purple-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                </svg>
+                <span>Official 2027 Student &amp; Learner Pledge</span>
+            </div>
+            <h2 class="font-display text-2xl sm:text-4xl font-extrabold tracking-tight text-slate-950">
+                2027 Goal &amp; Best Wish Card Studio
+            </h2>
+            <p class="mt-2 text-slate-600 max-w-2xl text-sm sm:text-base">
+                Enter your name and primary 2027 goal to generate a crisp, high-resolution New Year card featuring <strong class="text-purple-900 font-semibold">Learny.study</strong> branding, the Colombo Lotus Tower silhouette, and <strong class="text-purple-900 font-semibold">LearnyAI</strong>.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-start">
+            <!-- Controls -->
+            <section class="lg:col-span-5 studio-card rounded-2xl p-5 sm:p-7 space-y-5" aria-label="Wish Card Customization Controls">
+                <div>
+                    <label for="inputUserName" class="flex items-center gap-2 text-sm font-semibold text-slate-800 mb-2">
+                        <svg class="w-4 h-4 text-purple-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2" />
+                            <circle cx="12" cy="7" r="4" />
+                        </svg>
+                        <span>Learner Name</span>
+                    </label>
+                    <input
+                        id="inputUserName"
+                        type="text"
+                        maxlength="42"
+                        value="Kavindi Perera"
+                        placeholder="Enter your name"
+                        class="w-full px-4 py-3 rounded-xl border border-purple-200 bg-purple-50/40 text-slate-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-purple-600 focus:border-purple-600 transition"
+                    />
+                </div>
+
+                <div>
+                    <label for="inputUserGoal" class="flex items-center gap-2 text-sm font-semibold text-slate-800 mb-2">
+                        <svg class="w-4 h-4 text-purple-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10" />
+                            <circle cx="12" cy="12" r="6" />
+                            <circle cx="12" cy="12" r="2" />
+                        </svg>
+                        <span>2027 Goal</span>
+                    </label>
+                    <textarea
+                        id="inputUserGoal"
+                        rows="3"
+                        maxlength="125"
+                        placeholder="Write your main goal for 2027..."
+                        class="w-full px-4 py-3 rounded-xl border border-purple-200 bg-purple-50/40 text-slate-900 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-purple-600 focus:border-purple-600 transition resize-none"
+                    >Master AI &amp; Software Engineering and build impactful real-world applications.</textarea>
+
+                    <div class="mt-3">
+                        <span class="block text-xs font-semibold text-slate-500 uppercase tracking-wider mb-2">Quick-Select 2027 Presets</span>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                            <button type="button" data-goal="Master AI & Software Engineering and build impactful real-world applications." class="goal-preset flex items-center gap-2 px-3 py-2 rounded-xl text-left text-xs font-semibold text-purple-950 bg-purple-50 hover:bg-purple-100 border border-purple-200 transition-colors">
+                                <svg class="w-4 h-4 text-purple-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <polyline points="16 18 22 12 16 6" />
+                                    <polyline points="8 6 2 12 8 18" />
+                                </svg>
+                                <span class="truncate">Master AI &amp; Software</span>
+                            </button>
+
+                            <button type="button" data-goal="Ace My 2027 National Exams with top island-rank distinctions and daily discipline." class="goal-preset flex items-center gap-2 px-3 py-2 rounded-xl text-left text-xs font-semibold text-purple-950 bg-purple-50 hover:bg-purple-100 border border-purple-200 transition-colors">
+                                <svg class="w-4 h-4 text-purple-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+                                    <path d="M6 12v5c3 3 9 3 12 0v-5" />
+                                </svg>
+                                <span class="truncate">Ace 2027 National Exams</span>
+                            </button>
+
+                            <button type="button" data-goal="Build & Launch My First Startup from prototype to real users in 2027." class="goal-preset flex items-center gap-2 px-3 py-2 rounded-xl text-left text-xs font-semibold text-purple-950 bg-purple-50 hover:bg-purple-100 border border-purple-200 transition-colors">
+                                <svg class="w-4 h-4 text-purple-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 00-2.91-.09z" />
+                                    <path d="M12 15l-3-3a22 22 0 012-3.95A12.88 12.88 0 0122 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 01-4 2z" />
+                                </svg>
+                                <span class="truncate">Launch My First Startup</span>
+                            </button>
+
+                            <button type="button" data-goal="Read 24 Books & Master a New Language through consistent daily study sessions." class="goal-preset flex items-center gap-2 px-3 py-2 rounded-xl text-left text-xs font-semibold text-purple-950 bg-purple-50 hover:bg-purple-100 border border-purple-200 transition-colors">
+                                <svg class="w-4 h-4 text-purple-700 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z" />
+                                    <path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z" />
+                                </svg>
+                                <span class="truncate">Read 24 Books &amp; Language</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="flex items-center gap-2 text-sm font-semibold text-slate-800 mb-2">
+                        <svg class="w-4 h-4 text-purple-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="9" />
+                            <path d="M12 7v5l3 3" />
+                        </svg>
+                        <span>Card Theme</span>
+                    </span>
+                    <div class="grid grid-cols-3 gap-2">
+                        <button type="button" data-theme="learnyRoyal" aria-pressed="true" class="theme-btn px-2.5 py-2.5 rounded-xl text-xs font-semibold border border-purple-200 bg-purple-50 text-purple-950 transition-all">
+                            Learny Royal Purple
+                        </button>
+                        <button type="button" data-theme="colomboGold" aria-pressed="false" class="theme-btn px-2.5 py-2.5 rounded-xl text-xs font-semibold border border-purple-200 bg-purple-50 text-purple-950 transition-all">
+                            Colombo Midnight Gold
+                        </button>
+                        <button type="button" data-theme="emeraldLotus" aria-pressed="false" class="theme-btn px-2.5 py-2.5 rounded-xl text-xs font-semibold border border-purple-200 bg-purple-50 text-purple-950 transition-all">
+                            Emerald Lotus
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <span class="flex items-center gap-2 text-sm font-semibold text-slate-800 mb-2">
+                        <svg class="w-4 h-4 text-purple-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <rect x="3" y="5" width="18" height="14" rx="2" />
+                        </svg>
+                        <span>Aspect Ratio</span>
+                    </span>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" data-format="landscape" aria-pressed="true" class="format-btn px-3 py-2 rounded-xl text-xs font-semibold border border-purple-200 bg-purple-50 text-purple-950 transition-colors">
+                            16:9 Landscape (1200x675)
+                        </button>
+                        <button type="button" data-format="square" aria-pressed="false" class="format-btn px-3 py-2 rounded-xl text-xs font-semibold border border-purple-200 bg-purple-50 text-purple-950 transition-colors">
+                            1:1 Square (1080x1080)
+                        </button>
+                    </div>
+                </div>
+
+                <div class="pt-1 space-y-2.5">
+                    <button id="btnDownloadCard" type="button" class="w-full inline-flex items-center justify-center gap-2.5 px-5 py-3.5 rounded-xl text-sm font-semibold text-white bg-purple-700 hover:bg-purple-800 shadow-md shadow-purple-900/15 transition-colors">
+                        <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4" />
+                        </svg>
+                        <span>Generate &amp; Download PNG Card</span>
+                    </button>
+
+                    <div class="grid grid-cols-2 gap-2.5">
+                        <button id="btnCopyShareWish" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-purple-900 bg-purple-100 hover:bg-purple-200 transition-colors">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="9" y="9" width="13" height="13" rx="2" />
+                                <path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1" />
+                            </svg>
+                            <span id="copyBtnLabel">Copy Share Wish</span>
+                        </button>
+
+                        <button id="btnResetStudio" type="button" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition-colors">
+                            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+                            </svg>
+                            <span>Reset Defaults</span>
+                        </button>
+                    </div>
+                </div>
+
+                <p id="studioFeedback" class="text-xs font-medium text-purple-700 min-h-[1rem]" role="status" aria-live="polite"></p>
+            </section>
+
+            <!-- Live Canvas Preview -->
+            <section class="lg:col-span-7 studio-card rounded-2xl p-4 sm:p-6" aria-label="Live Best Wish Card Preview">
+                <div class="flex items-center justify-between gap-3 mb-3.5">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-purple-600"></span>
+                        <span id="previewBadgeText" class="text-xs font-bold uppercase tracking-wider text-purple-900">
+                            Live High-Res Canvas Preview (1200 x 675 PNG)
+                        </span>
+                    </div>
+                    <span class="text-xs font-medium text-slate-500">Print &amp; Social Ready</span>
+                </div>
+
+                <div class="rounded-xl overflow-hidden border border-purple-200 bg-[#0B0719] shadow-inner flex items-center justify-center">
+                    <canvas id="wishCardCanvas" width="1200" height="675" class="w-full h-auto max-h-[620px] object-contain block"></canvas>
+                </div>
+
+                <div class="mt-4 pt-3.5 border-t border-purple-100 flex flex-wrap items-center justify-between gap-3 text-xs text-slate-600">
+                    <div class="flex items-center gap-2.5">
+                        <img
+                            src="https://i.postimg.cc/T3xZjqkJ/cropped-circle-image-(9).png"
+                            alt="Learny Logo"
+                            class="w-7 h-7 rounded-full object-cover border border-purple-200 bg-white"
+                            onerror="this.style.display='none';"
+                        />
+                        <img
+                            src="https://i.postimg.cc/rpPnHS9B/AIRetouch-20260420-160815178.png"
+                            alt="LearnyAI Mascot"
+                            class="w-7 h-7 rounded-full object-contain bg-purple-950 p-0.5 border border-purple-300"
+                            onerror="this.style.display='none';"
+                        />
+                        <span>Includes <strong class="font-semibold text-purple-900">Learny.study</strong> emblem &amp; <strong class="font-semibold text-purple-900">LearnyAI</strong> mascot</span>
+                    </div>
+                    <span class="font-medium text-purple-800">www.learny.study</span>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="border-t border-purple-200/80 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 py-7 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-slate-600">
+            <div class="flex items-center gap-3">
+                <img
+                    src="https://i.postimg.cc/T3xZjqkJ/cropped-circle-image-(9).png"
+                    alt="Learny.study Logo"
+                    class="w-8 h-8 rounded-full object-cover border border-purple-200 shrink-0"
+                    onerror="this.style.display='none';"
+                />
+                <span>
+                    <strong class="font-semibold text-slate-900">Learny.study</strong> &copy; 2027 &mdash; Empowering Learners Everywhere
+                </span>
+            </div>
+
+            <div class="flex items-center gap-6">
+                <a href="#top" class="inline-flex items-center gap-1.5 font-medium text-slate-600 hover:text-purple-800 transition-colors">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 15l7-7 7 7" />
+                    </svg>
+                    <span>Back to Top</span>
+                </a>
+                <a href="https://www.learny.study" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 font-semibold text-purple-800 hover:text-purple-950 transition-colors">
+                    <span>www.learny.study</span>
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M7 17L17 7M17 7H8M17 7v9" />
+                    </svg>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        (function () {
+            /* ================================================================
+               UNIVERSAL ROUNDED RECT HELPER (NO ctx.roundRect)
+               ================================================================ */
+            function drawRoundRect(ctx, x, y, w, h, r) {
+                const rad = Math.max(0, Math.min(r, w / 2, h / 2));
+                ctx.beginPath();
+                ctx.moveTo(x + rad, y);
+                ctx.lineTo(x + w - rad, y);
+                ctx.quadraticCurveTo(x + w, y, x + w, y + rad);
+                ctx.lineTo(x + w, y + h - rad);
+                ctx.quadraticCurveTo(x + w, y + h, x + w - rad, y + h);
+                ctx.lineTo(x + rad, y + h);
+                ctx.quadraticCurveTo(x, y + h, x, y + h - rad);
+                ctx.lineTo(x, y + rad);
+                ctx.quadraticCurveTo(x, y, x + rad, y);
+                ctx.closePath();
+            }
+
+            /* ================================================================
+               HERO CANVAS: COLOMBO SKYLINE & LOTUS TOWER LED SHOW
+               ================================================================ */
+            const heroCanvas = document.getElementById('heroSkylineCanvas');
+            const hCtx = heroCanvas.getContext('2d');
+            const heroModeIndicator = document.getElementById('heroModeIndicator');
+            const heroModeText = document.getElementById('heroModeText');
+            const btnLaunchFirework = document.getElementById('btnLaunchFirework');
+            const btnDownloadHtml = document.getElementById('btnDownloadHtml');
+
+            const TOWER_LIGHT_MODES = [
+                {
+                    name: 'Classic Lotus (Pink & Emerald)',
+                    dot: '#F472B6',
+                    stem: [16, 185, 129],
+                    stemAccent: [110, 231, 183],
+                    petalA: [236, 72, 153],
+                    petalB: [251, 207, 232],
+                    crown: [253, 224, 71]
+                },
+                {
+                    name: 'Learny Royal Purple & Gold',
+                    dot: '#A855F7',
+                    stem: [107, 33, 168],
+                    stemAccent: [192, 132, 252],
+                    petalA: [124, 58, 237],
+                    petalB: [253, 224, 71],
+                    crown: [254, 249, 195]
+                },
+                {
+                    name: 'Sri Lanka Pride',
+                    dot: '#F59E0B',
+                    stem: [5, 150, 105],
+                    stemAccent: [234, 88, 12],
+                    petalA: [190, 18, 60],
+                    petalB: [253, 224, 71],
+                    crown: [254, 240, 138]
+                },
+                {
+                    name: 'Aurora Neon Wave',
+                    dot: '#38BDF8',
+                    stem: [79, 70, 229],
+                    stemAccent: [56, 189, 248],
+                    petalA: [168, 85, 247],
+                    petalB: [103, 232, 249],
+                    crown: [245, 208, 254]
+                }
+            ];
+
+            let hW = 0;
+            let hH = 0;
+            let currentModeIdx = 0;
+            let upcomingModeIdx = 1;
+            let transitionProgress = 1;
+            let modeElapsed = 0;
+            const MODE_HOLD_SECONDS = 4.8;
+
+            const activePalette = {
+                stem: TOWER_LIGHT_MODES[0].stem.slice(),
+                stemAccent: TOWER_LIGHT_MODES[0].stemAccent.slice(),
+                petalA: TOWER_LIGHT_MODES[0].petalA.slice(),
+                petalB: TOWER_LIGHT_MODES[0].petalB.slice(),
+                crown: TOWER_LIGHT_MODES[0].crown.slice()
+            };
+
+            let stars = [];
+            let buildings = [];
+            const fireworks = [];
+            let mouseRatioX = 0.5;
+
+            function mixRgb(a, b, t) {
+                return [
+                    Math.round(a[0] + (b[0] - a[0]) * t),
+                    Math.round(a[1] + (b[1] - a[1]) * t),
+                    Math.round(a[2] + (b[2] - a[2]) * t)
+                ];
+            }
+
+            function rgbStr(rgb, alpha) {
+                return 'rgba(' + rgb[0] + ', ' + rgb[1] + ', ' + rgb[2] + ', ' + alpha + ')';
+            }
+
+            function triggerFirework(x, y) {
+                const colors = ['#FDE047', '#F472B6', '#C084FC', '#34D399', '#38BDF8', '#FFFFFF'];
+                const baseColor = colors[Math.floor(Math.random() * colors.length)];
+                for (let i = 0; i < 24; i++) {
+                    const angle = (Math.PI * 2 * i) / 24 + (Math.random() - 0.5) * 0.2;
+                    const speed = 1.4 + Math.random() * 3.1;
+                    fireworks.push({
+                        x: x,
+                        y: y,
+                        vx: Math.cos(angle) * speed,
+                        vy: Math.sin(angle) * speed,
+                        alpha: 1,
+                        decay: 0.017 + Math.random() * 0.015,
+                        size: 1.8 + Math.random() * 2.1,
+                        color: i % 4 === 0 ? '#FFFFFF' : baseColor
+                    });
+                }
+            }
+
+            function initHeroGeometry() {
+                try {
+                    const parent = heroCanvas.parentElement;
+                    const rect = parent ? parent.getBoundingClientRect() : { width: 0, height: 0 };
+                    const fallbackW = window.innerWidth || document.documentElement.clientWidth || 360;
+                    const fallbackH = Math.max(460, Math.min(800, (window.innerHeight || 700) * 0.68));
+
+                    hW = rect.width > 10 ? rect.width : fallbackW;
+                    hH = rect.height > 10 ? rect.height : fallbackH;
+                    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+                    heroCanvas.width = Math.round(hW * dpr);
+                    heroCanvas.height = Math.round(hH * dpr);
+                    hCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                    const starCount = Math.max(40, Math.floor((hW * hH) / 4800));
+                    stars = Array.from({ length: starCount }, () => ({
+                        x: Math.random() * hW,
+                        y: Math.random() * (hH * 0.55),
+                        r: Math.random() * 1.3 + 0.35,
+                        phase: Math.random() * Math.PI * 2,
+                        speed: Math.random() * 2.0 + 0.8
+                    }));
+
+                    const horizonY = hH * 0.62;
+                    const specs = [
+                        { x: 0.05, w: 0.026, h: 0.15, cap: '#FDE047' },
+                        { x: 0.11, w: 0.022, h: 0.11, cap: '#93C5FD' },
+                        { x: 0.18, w: 0.021, h: 0.09, cap: '#FDE68A' },
+                        { x: 0.28, w: 0.020, h: 0.10, cap: '#F472B6' },
+                        { x: 0.42, w: 0.032, h: 0.06, cap: '#C084FC' },
+                        { x: 0.58, w: 0.026, h: 0.14, cap: '#67E8F9' },
+                        { x: 0.66, w: 0.034, h: 0.10, cap: '#FDBA74' },
+                        { x: 0.76, w: 0.042, h: 0.16, cap: '#E879F9' },
+                        { x: 0.84, w: 0.026, h: 0.13, cap: '#BAE6FD' },
+                        { x: 0.90, w: 0.024, h: 0.10, cap: '#FDE047' }
+                    ];
+                    buildings = specs.map((b) => ({
+                        x: b.x * hW,
+                        w: Math.max(12, b.w * hW),
+                        h: b.h * hH,
+                        baseY: horizonY + hH * 0.05,
+                        cap: b.cap
+                    }));
+                } catch (err) {
+                    console.warn('Hero geometry warning:', err);
+                }
+            }
+
+            function stepTowerPalette(dt) {
+                modeElapsed += dt;
+                if (modeElapsed >= MODE_HOLD_SECONDS) {
+                    modeElapsed = 0;
+                    currentModeIdx = upcomingModeIdx;
+                    upcomingModeIdx = (upcomingModeIdx + 1) % TOWER_LIGHT_MODES.length;
+                    transitionProgress = 0;
+                    const nextMode = TOWER_LIGHT_MODES[upcomingModeIdx];
+                    if (heroModeText) heroModeText.textContent = 'Tower LED Show: ' + nextMode.name;
+                    if (heroModeIndicator) heroModeIndicator.style.backgroundColor = nextMode.dot;
+                }
+
+                if (transitionProgress < 1) {
+                    transitionProgress = Math.min(1, transitionProgress + dt * 0.85);
+                    const from = TOWER_LIGHT_MODES[currentModeIdx];
+                    const to = TOWER_LIGHT_MODES[upcomingModeIdx];
+                    activePalette.stem = mixRgb(from.stem, to.stem, transitionProgress);
+                    activePalette.stemAccent = mixRgb(from.stemAccent, to.stemAccent, transitionProgress);
+                    activePalette.petalA = mixRgb(from.petalA, to.petalA, transitionProgress);
+                    activePalette.petalB = mixRgb(from.petalB, to.petalB, transitionProgress);
+                    activePalette.crown = mixRgb(from.crown, to.crown, transitionProgress);
+                }
+            }
+
+            function renderHeroFrame(now) {
+                try {
+                    if (hW <= 0 || hH <= 0) initHeroGeometry();
+                    const t = (now || 0) * 0.001;
+                    const isMobile = hW < 768;
+                    const horizonY = isMobile ? hH * 0.66 : hH * 0.60;
+                    const towerX = hW * (isMobile ? 0.62 : 0.70) + (mouseRatioX - 0.5) * 12;
+
+                    // Night sky
+                    const skyGrad = hCtx.createLinearGradient(0, 0, 0, horizonY);
+                    skyGrad.addColorStop(0, '#040612');
+                    skyGrad.addColorStop(0.55, '#121538');
+                    skyGrad.addColorStop(1, '#282558');
+                    hCtx.fillStyle = skyGrad;
+                    hCtx.fillRect(0, 0, hW, horizonY + 4);
+
+                    // Stars
+                    for (let i = 0; i < stars.length; i++) {
+                        const s = stars[i];
+                        const alpha = 0.35 + 0.65 * (0.5 + 0.5 * Math.sin(t * s.speed + s.phase));
+                        hCtx.fillStyle = 'rgba(255,255,255,' + alpha.toFixed(2) + ')';
+                        hCtx.beginPath();
+                        hCtx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                        hCtx.fill();
+                    }
+
+                    // Ocean & city horizon
+                    const oceanGrad = hCtx.createLinearGradient(0, horizonY, 0, horizonY + hH * 0.14);
+                    oceanGrad.addColorStop(0, '#1C244A');
+                    oceanGrad.addColorStop(1, '#0A0F24');
+                    hCtx.fillStyle = oceanGrad;
+                    hCtx.fillRect(0, horizonY, hW, hH * 0.14);
+
+                    hCtx.fillStyle = '#080B1A';
+                    hCtx.fillRect(0, horizonY + hH * 0.035, hW, hH * 0.42);
+
+                    for (let i = 0; i < buildings.length; i++) {
+                        const b = buildings[i];
+                        const topY = b.baseY - b.h;
+                        hCtx.fillStyle = '#121833';
+                        hCtx.fillRect(b.x, topY, b.w, b.h);
+                        hCtx.fillStyle = b.cap;
+                        hCtx.fillRect(b.x, topY, b.w, 2.5);
+                    }
+
+                    // Beira Lake reflections
+                    const lakeTop = isMobile ? hH * 0.78 : hH * 0.73;
+                    const lakeGrad = hCtx.createLinearGradient(0, lakeTop, 0, hH);
+                    lakeGrad.addColorStop(0, '#0C142E');
+                    lakeGrad.addColorStop(1, '#060917');
+                    hCtx.fillStyle = lakeGrad;
+                    hCtx.beginPath();
+                    hCtx.moveTo(hW * 0.2, hH);
+                    hCtx.quadraticCurveTo(hW * 0.55, lakeTop + hH * 0.06, hW, lakeTop + hH * 0.02);
+                    hCtx.lineTo(hW, hH);
+                    hCtx.closePath();
+                    hCtx.fill();
+
+                    const rippleStart = isMobile ? hH * 0.84 : hH * 0.80;
+                    for (let y = rippleStart; y < hH; y += 4) {
+                        const wave = Math.sin(y * 0.16 - t * 3.0) * (6 + (y - rippleStart) * 0.07);
+                        const w = 16 + (y - rippleStart) * 0.22;
+                        hCtx.fillStyle = rgbStr(activePalette.stem, 0.28);
+                        hCtx.fillRect(towerX + wave - w * 0.5, y, w, 2.2);
+                        hCtx.fillStyle = rgbStr(activePalette.petalA, 0.22);
+                        hCtx.fillRect(towerX - wave * 0.7 - w * 0.3, y + 1.5, w * 0.6, 1.5);
+                    }
+
+                    // Nelum Kuluna (Lotus Tower)
+                    const spireTipY = isMobile ? hH * 0.28 : hH * 0.06;
+                    const crownTopY = isMobile ? hH * 0.48 : hH * 0.36;
+                    const budTopY = isMobile ? hH * 0.525 : hH * 0.405;
+                    const budBottomY = isMobile ? hH * 0.665 : hH * 0.565;
+                    const collarY = isMobile ? hH * 0.70 : hH * 0.61;
+                    const pulse = 0.88 + 0.12 * Math.sin(t * 2.8);
+
+                    const auraRadius = isMobile ? hH * 0.18 : hH * 0.26;
+                    const aura = hCtx.createRadialGradient(
+                        towerX,
+                        (budTopY + budBottomY) * 0.5,
+                        10,
+                        towerX,
+                        (budTopY + budBottomY) * 0.5,
+                        auraRadius
+                    );
+                    aura.addColorStop(0, rgbStr(activePalette.petalA, 0.42 * pulse));
+                    aura.addColorStop(1, 'rgba(0,0,0,0)');
+                    hCtx.fillStyle = aura;
+                    hCtx.beginPath();
+                    hCtx.arc(towerX, (budTopY + budBottomY) * 0.5, auraRadius, 0, Math.PI * 2);
+                    hCtx.fill();
+
+                    const stemW = isMobile ? 18 : Math.max(20, Math.min(34, hW * 0.022));
+                    const stemGrad = hCtx.createLinearGradient(towerX - stemW * 0.5, 0, towerX + stemW * 0.5, 0);
+                    stemGrad.addColorStop(0, rgbStr(activePalette.stem, 0.86));
+                    stemGrad.addColorStop(0.5, rgbStr(activePalette.stemAccent, 1));
+                    stemGrad.addColorStop(1, rgbStr(activePalette.stem, 0.86));
+                    hCtx.fillStyle = stemGrad;
+                    hCtx.beginPath();
+                    hCtx.moveTo(towerX - stemW * 0.6, hH);
+                    hCtx.lineTo(towerX - stemW * 0.38, collarY);
+                    hCtx.lineTo(towerX + stemW * 0.38, collarY);
+                    hCtx.lineTo(towerX + stemW * 0.6, hH);
+                    hCtx.closePath();
+                    hCtx.fill();
+
+                    const budW = isMobile ? 58 : Math.max(60, Math.min(106, hH * 0.135));
+                    const drawPetal = (dx, pw, topOff, botOff, phase) => {
+                        const px = towerX + budW * dx;
+                        const pyTop = budTopY + (budBottomY - budTopY) * topOff;
+                        const pyBot = budTopY + (budBottomY - budTopY) * botOff;
+                        const half = budW * pw * 0.5;
+                        const g = hCtx.createLinearGradient(px, pyTop, px, pyBot);
+                        g.addColorStop(0, rgbStr(activePalette.petalB, 0.96));
+                        g.addColorStop(0.55, rgbStr(activePalette.petalA, 0.95));
+                        g.addColorStop(1, rgbStr(activePalette.stem, 0.88));
+                        hCtx.fillStyle = g;
+                        hCtx.strokeStyle = rgbStr(activePalette.petalB, 0.92 * (0.8 + 0.2 * Math.sin(t * 3 + phase)));
+                        hCtx.lineWidth = 1.6;
+                        hCtx.beginPath();
+                        hCtx.moveTo(px, pyTop);
+                        hCtx.bezierCurveTo(
+                            px - half * 1.15,
+                            pyTop + (pyBot - pyTop) * 0.35,
+                            px - half,
+                            pyTop + (pyBot - pyTop) * 0.82,
+                            towerX + budW * dx * 0.4,
+                            pyBot
+                        );
+                        hCtx.bezierCurveTo(
+                            px + half,
+                            pyTop + (pyBot - pyTop) * 0.82,
+                            px + half * 1.15,
+                            pyTop + (pyBot - pyTop) * 0.35,
+                            px,
+                            pyTop
+                        );
+                        hCtx.closePath();
+                        hCtx.fill();
+                        hCtx.stroke();
+                    };
+
+                    drawPetal(-0.34, 0.34, 0.18, 0.95, 0.4);
+                    drawPetal(0.34, 0.34, 0.18, 0.95, 1.1);
+                    drawPetal(-0.18, 0.34, 0.06, 0.90, 1.9);
+                    drawPetal(0.18, 0.34, 0.06, 0.90, 2.7);
+                    drawPetal(0, 0.38, 0.0, 0.98, 3.4);
+
+                    hCtx.fillStyle = rgbStr(activePalette.crown, 0.96);
+                    hCtx.fillRect(towerX - budW * 0.22, crownTopY, budW * 0.44, budTopY - crownTopY + 4);
+
+                    hCtx.beginPath();
+                    hCtx.moveTo(towerX - 3.5, crownTopY);
+                    hCtx.lineTo(towerX - 0.8, spireTipY);
+                    hCtx.lineTo(towerX + 0.8, spireTipY);
+                    hCtx.lineTo(towerX + 3.5, crownTopY);
+                    hCtx.closePath();
+                    hCtx.fillStyle = '#FEF9C3';
+                    hCtx.fill();
+
+                    // Fireworks
+                    for (let i = fireworks.length - 1; i >= 0; i--) {
+                        const p = fireworks[i];
+                        p.x += p.vx;
+                        p.y += p.vy;
+                        p.vy += 0.036;
+                        p.alpha -= p.decay;
+                        if (p.alpha <= 0) {
+                            fireworks.splice(i, 1);
+                            continue;
+                        }
+                        hCtx.globalAlpha = p.alpha;
+                        hCtx.fillStyle = p.color;
+                        hCtx.beginPath();
+                        hCtx.arc(p.x, p.y, p.size, 0, Math.PI * 2);
+                        hCtx.fill();
+                    }
+                    hCtx.globalAlpha = 1;
+                } catch (err) {
+                    console.warn('Hero frame warning:', err);
+                }
+            }
+
+            let lastHeroTime = performance.now();
+            function animateHero(now) {
+                try {
+                    const dt = Math.min(0.05, Math.max(0.001, (now - lastHeroTime) / 1000));
+                    lastHeroTime = now;
+                    stepTowerPalette(dt);
+                    if (Math.random() < 0.015) {
+                        triggerFirework(
+                            hW * (0.45 + Math.random() * 0.45),
+                            hH * (0.12 + Math.random() * 0.24)
+                        );
+                    }
+                    renderHeroFrame(now);
+                } catch (err) {
+                    console.warn('Hero animation warning:', err);
+                }
+                requestAnimationFrame(animateHero);
+            }
+
+            heroCanvas.addEventListener('click', (e) => {
+                const rect = heroCanvas.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                mouseRatioX = rect.width > 0 ? x / rect.width : 0.5;
+                triggerFirework(x, y);
+            });
+
+            heroCanvas.addEventListener('touchstart', (e) => {
+                if (e.touches && e.touches.length > 0) {
+                    const rect = heroCanvas.getBoundingClientRect();
+                    const x = e.touches[0].clientX - rect.left;
+                    const y = e.touches[0].clientY - rect.top;
+                    mouseRatioX = rect.width > 0 ? x / rect.width : 0.5;
+                    triggerFirework(x, y);
+                }
+            }, { passive: true });
+
+            if (btnLaunchFirework) {
+                btnLaunchFirework.addEventListener('click', () => {
+                    triggerFirework(hW * 0.68, hH * 0.22);
+                    triggerFirework(hW * 0.55, hH * 0.18);
+                });
+            }
+
+            /* ================================================================
+               WISH CARD CANVAS: PURE VECTOR ART (NEVER TAINTED / ALWAYS DRAWS)
+               ================================================================ */
+            const cardCanvas = document.getElementById('wishCardCanvas');
+            const inputUserName = document.getElementById('inputUserName');
+            const inputUserGoal = document.getElementById('inputUserGoal');
+            const goalPresets = document.querySelectorAll('.goal-preset');
+            const themeBtns = document.querySelectorAll('.theme-btn');
+            const formatBtns = document.querySelectorAll('.format-btn');
+            const btnDownloadCard = document.getElementById('btnDownloadCard');
+            const btnCopyShareWish = document.getElementById('btnCopyShareWish');
+            const copyBtnLabel = document.getElementById('copyBtnLabel');
+            const btnResetStudio = document.getElementById('btnResetStudio');
+            const studioFeedback = document.getElementById('studioFeedback');
+            const previewBadgeText = document.getElementById('previewBadgeText');
+
+            const DEFAULT_NAME = 'Kavindi Perera';
+            const DEFAULT_GOAL = 'Master AI & Software Engineering and build impactful real-world applications.';
+
+            let selectedTheme = 'learnyRoyal';
+            let selectedFormat = 'landscape';
+
+            const CARD_PALETTES = {
+                learnyRoyal: {
+                    bgTop: '#14092A',
+                    bgMid: '#2E1065',
+                    bgBot: '#4C1D95',
+                    accent: '#C084FC',
+                    gold: '#FBBF24',
+                    goldLight: '#FDE68A',
+                    plaqueBg: 'rgba(255, 255, 255, 0.08)',
+                    plaqueBorder: 'rgba(233, 213, 255, 0.42)',
+                    towerStem: '#10B981',
+                    towerPetal: '#EC4899'
+                },
+                colomboGold: {
+                    bgTop: '#080B18',
+                    bgMid: '#181529',
+                    bgBot: '#31210C',
+                    accent: '#FBBF24',
+                    gold: '#FCD34D',
+                    goldLight: '#FEF3C7',
+                    plaqueBg: 'rgba(251, 191, 36, 0.09)',
+                    plaqueBorder: 'rgba(252, 211, 77, 0.42)',
+                    towerStem: '#D97706',
+                    towerPetal: '#FBBF24'
+                },
+                emeraldLotus: {
+                    bgTop: '#041720',
+                    bgMid: '#0A2E3B',
+                    bgBot: '#0F4C5C',
+                    accent: '#34D399',
+                    gold: '#FDE047',
+                    goldLight: '#FEF9C3',
+                    plaqueBg: 'rgba(52, 211, 153, 0.09)',
+                    plaqueBorder: 'rgba(167, 243, 208, 0.40)',
+                    towerStem: '#10B981',
+                    towerPetal: '#F472B6'
+                }
+            };
+
+            function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines) {
+                const words = text.trim().split(/\s+/);
+                const lines = [];
+                let line = '';
+
+                for (let i = 0; i < words.length; i++) {
+                    const testLine = line ? line + ' ' + words[i] : words[i];
+                    if (ctx.measureText(testLine).width > maxWidth && line) {
+                        lines.push(line);
+                        line = words[i];
+                        if (lines.length === maxLines) break;
+                    } else {
+                        line = testLine;
+                    }
+                }
+                if (lines.length < maxLines && line) {
+                    lines.push(line);
+                }
+
+                lines.forEach((ln, idx) => {
+                    let displayLine = ln;
+                    if (idx === maxLines - 1 && ctx.measureText(displayLine).width > maxWidth) {
+                        while (displayLine.length > 3 && ctx.measureText(displayLine + '...').width > maxWidth) {
+                            displayLine = displayLine.slice(0, -1);
+                        }
+                        displayLine += '...';
+                    }
+                    ctx.fillText(displayLine, x, y + idx * lineHeight);
+                });
+            }
+
+            function drawHeart(ctx, cx, topY, size, color) {
+                ctx.save();
+                ctx.translate(cx, topY);
+                ctx.fillStyle = color;
+                ctx.beginPath();
+                ctx.moveTo(0, size * 0.35);
+                ctx.bezierCurveTo(0, 0, -size, 0, -size, size * 0.55);
+                ctx.bezierCurveTo(-size, size * 1.05, 0, size * 1.35, 0, size * 1.55);
+                ctx.bezierCurveTo(0, size * 1.35, size, size * 1.05, size, size * 0.55);
+                ctx.bezierCurveTo(size, 0, 0, 0, 0, size * 0.35);
+                ctx.closePath();
+                ctx.fill();
+                ctx.restore();
+            }
+
+            function drawLearnyLogoBadge(ctx, cx, cy, radius) {
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(cx, cy, radius + 3, 0, Math.PI * 2);
+                ctx.fillStyle = 'rgba(255, 255, 255, 0.25)';
+                ctx.fill();
+
+                ctx.beginPath();
+                ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+                ctx.fillStyle = '#FFFFFF';
+                ctx.fill();
+
+                const s = radius / 100;
+                ctx.translate(cx - 100 * s, cy - 100 * s);
+                ctx.scale(s, s);
+                ctx.fillStyle = '#6B21A8';
+
+                ctx.beginPath();
+                ctx.moveTo(100, 24);
+                ctx.lineTo(162, 58);
+                ctx.lineTo(100, 92);
+                ctx.lineTo(38, 58);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.beginPath();
+                ctx.moveTo(52, 64);
+                ctx.lineTo(56, 66);
+                ctx.lineTo(56, 97);
+                ctx.lineTo(58, 110);
+                ctx.lineTo(52, 121);
+                ctx.lineTo(46, 110);
+                ctx.lineTo(52, 97);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.beginPath();
+                ctx.moveTo(68, 77);
+                ctx.lineTo(100, 94);
+                ctx.lineTo(132, 77);
+                ctx.lineTo(149, 114);
+                ctx.bezierCurveTo(128, 138, 113, 161, 102.5, 186);
+                ctx.lineTo(102.5, 136);
+                ctx.arc(100, 113, 24, Math.PI * 0.46, Math.PI * 2.54, true);
+                ctx.lineTo(97.5, 186);
+                ctx.bezierCurveTo(87, 161, 72, 138, 51, 114);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.restore();
+            }
+
+            function drawCardLotusTower(ctx, baseX, baseY, scale, palette) {
+                ctx.save();
+                ctx.translate(baseX, baseY);
+                ctx.scale(scale, scale);
+
+                ctx.fillStyle = palette.towerStem;
+                ctx.globalAlpha = 0.24;
+                ctx.beginPath();
+                ctx.moveTo(-14, 0);
+                ctx.lineTo(-7, -230);
+                ctx.lineTo(7, -230);
+                ctx.lineTo(14, 0);
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.globalAlpha = 0.36;
+                ctx.fillStyle = palette.towerPetal;
+                [-26, -12, 0, 12, 26].forEach((px, idx) => {
+                    const h = idx === 2 ? 96 : 74;
+                    ctx.beginPath();
+                    ctx.moveTo(px, -230 - h);
+                    ctx.quadraticCurveTo(px - 18, -230 - h * 0.45, px * 0.4, -225);
+                    ctx.quadraticCurveTo(px + 18, -230 - h * 0.45, px, -230 - h);
+                    ctx.fill();
+                });
+
+                ctx.globalAlpha = 0.48;
+                ctx.fillStyle = palette.goldLight;
+                ctx.fillRect(-2.2, -420, 4.4, 100);
+                ctx.restore();
+            }
+
+            function drawLearnyAiMascot(ctx, cx, topY, scale) {
+                ctx.save();
+                ctx.translate(cx, topY);
+                ctx.scale(scale, scale);
+
+                drawHeart(ctx, -98, 72, 15, '#C084FC');
+                drawHeart(ctx, 98, 78, 15, '#A855F7');
+                drawHeart(ctx, -84, 24, 9.5, '#E879F9');
+                drawHeart(ctx, 84, 28, 9.5, '#D8B4FE');
+
+                const footShadow = ctx.createRadialGradient(0, 244, 6, 0, 244, 66);
+                footShadow.addColorStop(0, 'rgba(15, 7, 36, 0.55)');
+                footShadow.addColorStop(1, 'rgba(15, 7, 36, 0)');
+                ctx.fillStyle = footShadow;
+                ctx.beginPath();
+                ctx.ellipse(0, 244, 66, 14, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#7E22CE';
+                drawRoundRect(ctx, -48, 114, 96, 66, 20);
+                ctx.fill();
+
+                [-24, 24].forEach((lx) => {
+                    ctx.fillStyle = '#F8FAFC';
+                    drawRoundRect(ctx, lx - 15, 174, 30, 34, 12);
+                    ctx.fill();
+                    ctx.fillStyle = '#A855F7';
+                    drawRoundRect(ctx, lx - 11, 184, 22, 14, 7);
+                    ctx.fill();
+                    ctx.fillStyle = '#FFFFFF';
+                    drawRoundRect(ctx, lx - 17, 204, 34, 32, 14);
+                    ctx.fill();
+                    ctx.fillStyle = '#6B21A8';
+                    drawRoundRect(ctx, lx - 18, 228, 36, 10, 5);
+                    ctx.fill();
+                });
+
+                const torsoGrad = ctx.createLinearGradient(-48, 110, 48, 182);
+                torsoGrad.addColorStop(0, '#FFFFFF');
+                torsoGrad.addColorStop(1, '#E2E8F0');
+                ctx.fillStyle = torsoGrad;
+                drawRoundRect(ctx, -46, 110, 92, 72, 26);
+                ctx.fill();
+                ctx.lineWidth = 3;
+                ctx.strokeStyle = '#C084FC';
+                ctx.stroke();
+
+                ctx.fillStyle = '#6B21A8';
+                drawRoundRect(ctx, -44, 152, 88, 24, 12);
+                ctx.fill();
+
+                ctx.beginPath();
+                ctx.arc(0, 164, 13, 0, Math.PI * 2);
+                ctx.fillStyle = '#9333EA';
+                ctx.fill();
+                ctx.lineWidth = 2;
+                ctx.strokeStyle = '#F3E8FF';
+                ctx.stroke();
+                drawHeart(ctx, 0, 158, 6.5, '#FFFFFF');
+
+                ctx.fillStyle = '#F5F3FF';
+                drawRoundRect(ctx, -34, 121, 68, 22, 8);
+                ctx.fill();
+                ctx.lineWidth = 1.8;
+                ctx.strokeStyle = '#8B5CF6';
+                ctx.stroke();
+
+                ctx.fillStyle = '#581C87';
+                ctx.font = '800 13px "Plus Jakarta Sans", Inter, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.fillText('LearnyAI', 0, 136.5);
+
+                ctx.fillStyle = '#A855F7';
+                ctx.beginPath();
+                ctx.arc(-52, 124, 12, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#FFFFFF';
+                drawRoundRect(ctx, -64, 126, 20, 42, 10);
+                ctx.fill();
+                ctx.fillStyle = '#7E22CE';
+                ctx.beginPath();
+                ctx.arc(-54, 172, 10, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.fillStyle = '#A855F7';
+                ctx.beginPath();
+                ctx.arc(52, 124, 12, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.fillStyle = '#FFFFFF';
+                drawRoundRect(ctx, 42, 124, 22, 34, 10);
+                ctx.fill();
+                drawRoundRect(ctx, 18, 138, 42, 18, 9);
+                ctx.fill();
+                ctx.fillStyle = '#9333EA';
+                drawRoundRect(ctx, 12, 136, 18, 20, 8);
+                ctx.fill();
+
+                ctx.strokeStyle = '#7E22CE';
+                ctx.lineWidth = 4;
+                ctx.beginPath();
+                ctx.moveTo(-42, 24);
+                ctx.lineTo(-50, -4);
+                ctx.moveTo(42, 24);
+                ctx.lineTo(50, -4);
+                ctx.stroke();
+
+                [-50, 50].forEach((ax) => {
+                    ctx.fillStyle = '#F5D0FE';
+                    ctx.beginPath();
+                    ctx.arc(ax, -6, 6, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+
+                ctx.fillStyle = '#7E22CE';
+                drawRoundRect(ctx, -68, 36, 18, 44, 9);
+                ctx.fill();
+                drawRoundRect(ctx, 50, 36, 18, 44, 9);
+                ctx.fill();
+                ctx.fillStyle = '#C084FC';
+                drawRoundRect(ctx, -63, 43, 8, 30, 4);
+                ctx.fill();
+                drawRoundRect(ctx, 55, 43, 8, 30, 4);
+                ctx.fill();
+
+                const headGrad = ctx.createLinearGradient(-56, 8, 56, 106);
+                headGrad.addColorStop(0, '#FFFFFF');
+                headGrad.addColorStop(1, '#EDE9FE');
+                ctx.fillStyle = headGrad;
+                drawRoundRect(ctx, -56, 10, 112, 94, 34);
+                ctx.fill();
+                ctx.lineWidth = 3.5;
+                ctx.strokeStyle = '#A855F7';
+                ctx.stroke();
+
+                ctx.fillStyle = '#C084FC';
+                drawRoundRect(ctx, -24, 10, 48, 10, 5);
+                ctx.fill();
+
+                const screenGrad = ctx.createLinearGradient(0, 24, 0, 92);
+                screenGrad.addColorStop(0, '#EEF2FF');
+                screenGrad.addColorStop(1, '#DDD6FE');
+                ctx.fillStyle = screenGrad;
+                drawRoundRect(ctx, -42, 24, 84, 68, 22);
+                ctx.fill();
+                ctx.lineWidth = 2.5;
+                ctx.strokeStyle = '#8B5CF6';
+                ctx.stroke();
+
+                ctx.strokeStyle = '#581C87';
+                ctx.lineWidth = 3;
+                ctx.lineCap = 'round';
+                ctx.beginPath();
+                ctx.moveTo(-27, 42);
+                ctx.quadraticCurveTo(-19, 37, -11, 41);
+                ctx.moveTo(11, 41);
+                ctx.quadraticCurveTo(19, 37, 27, 42);
+                ctx.stroke();
+
+                [-19, 19].forEach((ex) => {
+                    ctx.fillStyle = '#581C87';
+                    ctx.beginPath();
+                    ctx.arc(ex, 55, 9.5, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.fillStyle = '#9333EA';
+                    ctx.beginPath();
+                    ctx.arc(ex, 57, 6.5, 0, Math.PI * 2);
+                    ctx.fill();
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.beginPath();
+                    ctx.arc(ex - 3, 51, 3.2, 0, Math.PI * 2);
+                    ctx.arc(ex + 3.5, 58, 1.6, 0, Math.PI * 2);
+                    ctx.fill();
+                });
+
+                ctx.fillStyle = 'rgba(251, 146, 60, 0.32)';
+                ctx.beginPath();
+                ctx.ellipse(-26, 69, 8, 4.5, 0, 0, Math.PI * 2);
+                ctx.ellipse(26, 69, 8, 4.5, 0, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.strokeStyle = '#581C87';
+                ctx.lineWidth = 3;
+                ctx.beginPath();
+                ctx.arc(0, 67, 9, 0.15 * Math.PI, 0.85 * Math.PI);
+                ctx.stroke();
+
+                ctx.restore();
+            }
+
+            function renderWishCardCanvas() {
+                try {
+                    const ctx = cardCanvas.getContext('2d');
+                    const isSquare = selectedFormat === 'square';
+                    const W = isSquare ? 1080 : 1200;
+                    const H = isSquare ? 1080 : 675;
+
+                    cardCanvas.width = W;
+                    cardCanvas.height = H;
+
+                    const palette = CARD_PALETTES[selectedTheme] || CARD_PALETTES.learnyRoyal;
+                    const userName = (inputUserName.value || '').trim() || DEFAULT_NAME;
+                    const userGoal = (inputUserGoal.value || '').trim() || DEFAULT_GOAL;
+
+                    const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+                    bgGrad.addColorStop(0, palette.bgTop);
+                    bgGrad.addColorStop(0.52, palette.bgMid);
+                    bgGrad.addColorStop(1, palette.bgBot);
+                    ctx.fillStyle = bgGrad;
+                    ctx.fillRect(0, 0, W, H);
+
+                    // Subtle grid & sparkles
+                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.045)';
+                    ctx.lineWidth = 1;
+                    for (let gx = 0; gx < W; gx += 48) {
+                        ctx.beginPath();
+                        ctx.moveTo(gx, 0);
+                        ctx.lineTo(gx, H);
+                        ctx.stroke();
+                    }
+                    for (let gy = 0; gy < H; gy += 48) {
+                        ctx.beginPath();
+                        ctx.moveTo(0, gy);
+                        ctx.lineTo(W, gy);
+                        ctx.stroke();
+                    }
+
+                    for (let i = 0; i < 38; i++) {
+                        const sx = ((i * 197) % (W - 80)) + 40;
+                        const sy = ((i * 113) % (H - 120)) + 40;
+                        const sr = (i % 3 === 0) ? 2.1 : 1.2;
+                        ctx.fillStyle = i % 4 === 0 ? palette.goldLight : 'rgba(255, 255, 255, 0.65)';
+                        ctx.beginPath();
+                        ctx.arc(sx, sy, sr, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+
+                    // Lotus Tower silhouette
+                    if (isSquare) {
+                        drawCardLotusTower(ctx, W - 155, H - 90, 1.2, palette);
+                    } else {
+                        drawCardLotusTower(ctx, W - 115, H - 56, 1.12, palette);
+                    }
+
+                    // Border frame
+                    ctx.strokeStyle = palette.plaqueBorder;
+                    ctx.lineWidth = 2.5;
+                    drawRoundRect(ctx, 26, 26, W - 52, H - 52, 26);
+                    ctx.stroke();
+
+                    // Brand header
+                    drawLearnyLogoBadge(ctx, 96, 92, 32);
+                    ctx.textAlign = 'left';
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.font = '800 26px "Plus Jakarta Sans", Inter, sans-serif';
+                    ctx.fillText('Learny.study', 142, 88);
+
+                    ctx.fillStyle = palette.goldLight;
+                    ctx.font = '600 13px Inter, sans-serif';
+                    ctx.fillText('WWW.LEARNY.STUDY  |  2027 NEW YEAR PLEDGE', 142, 110);
+
+                    ctx.fillStyle = 'rgba(255, 255, 255, 0.10)';
+                    ctx.strokeStyle = palette.plaqueBorder;
+                    ctx.lineWidth = 1.5;
+                    drawRoundRect(ctx, W - 234, 66, 174, 42, 21);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    ctx.fillStyle = palette.gold;
+                    ctx.font = '700 13px Inter, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.fillText('EDITION 2027', W - 147, 92);
+
+                    // Greeting & Learner Name
+                    ctx.textAlign = 'left';
+                    const leftPad = 68;
+                    const contentMaxW = isSquare ? W - 136 : 710;
+
+                    ctx.fillStyle = palette.gold;
+                    ctx.font = '800 17px Inter, sans-serif';
+                    ctx.fillText('HAPPY NEW YEAR 2027', leftPad, isSquare ? 186 : 178);
+
+                    ctx.fillStyle = 'rgba(226, 232, 240, 0.90)';
+                    ctx.font = '600 22px Inter, sans-serif';
+                    ctx.fillText('Best Wishes to', leftPad, isSquare ? 224 : 214);
+
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.font = isSquare
+                        ? '800 54px "Plus Jakarta Sans", Inter, sans-serif'
+                        : '800 48px "Plus Jakarta Sans", Inter, sans-serif';
+                    wrapCanvasText(ctx, userName, leftPad, isSquare ? 284 : 268, contentMaxW, 56, 1);
+
+                    // 2027 Goal Plaque
+                    const plaqueY = isSquare ? 330 : 306;
+                    const plaqueW = isSquare ? W - 136 : 715;
+                    const plaqueH = isSquare ? 186 : 164;
+
+                    ctx.fillStyle = palette.plaqueBg;
+                    ctx.strokeStyle = palette.plaqueBorder;
+                    ctx.lineWidth = 2;
+                    drawRoundRect(ctx, leftPad, plaqueY, plaqueW, plaqueH, 20);
+                    ctx.fill();
+                    ctx.stroke();
+
+                    ctx.fillStyle = palette.gold;
+                    drawRoundRect(ctx, leftPad + 22, plaqueY + 24, 5, plaqueH - 48, 3);
+                    ctx.fill();
+
+                    ctx.fillStyle = palette.goldLight;
+                    ctx.font = '800 14px Inter, sans-serif';
+                    ctx.fillText('2027 GOAL COMMITMENT', leftPad + 42, plaqueY + 42);
+
+                    ctx.fillStyle = '#FFFFFF';
+                    ctx.font = isSquare
+                        ? '700 29px "Plus Jakarta Sans", Inter, sans-serif'
+                        : '700 25px "Plus Jakarta Sans", Inter, sans-serif';
+                    wrapCanvasText(ctx, userGoal, leftPad + 42, plaqueY + 84, plaqueW - 72, isSquare ? 40 : 35, 2);
+
+                    // Wish blessing
+                    const blessingY = isSquare ? 566 : 514;
+                    ctx.fillStyle = 'rgba(241, 245, 249, 0.88)';
+                    ctx.font = isSquare ? '400 22px Inter, sans-serif' : '400 18.5px Inter, sans-serif';
+                    wrapCanvasText(
+                        ctx,
+                        'May every study session in 2027 bring clarity, resilience, and extraordinary breakthroughs. LearnyAI and the Learny.study community are cheering you on.',
+                        leftPad,
+                        blessingY,
+                        isSquare ? 540 : 695,
+                        isSquare ? 32 : 27,
+                        3
+                    );
+
+                    // LearnyAI Mascot
+                    if (isSquare) {
+                        drawLearnyAiMascot(ctx, W - 265, 610, 1.28);
+                    } else {
+                        drawLearnyAiMascot(ctx, W - 235, 195, 1.42);
+                    }
+
+                    // Footer bar
+                    ctx.strokeStyle = 'rgba(255, 255, 255, 0.14)';
+                    ctx.lineWidth = 1;
+                    ctx.beginPath();
+                    ctx.moveTo(leftPad, H - 78);
+                    ctx.lineTo(W - leftPad, H - 78);
+                    ctx.stroke();
+
+                    ctx.textAlign = 'left';
+                    ctx.fillStyle = 'rgba(226, 232, 240, 0.85)';
+                    ctx.font = '600 15px Inter, sans-serif';
+                    ctx.fillText('Created at www.learny.study', leftPad, H - 48);
+
+                    ctx.textAlign = 'right';
+                    ctx.fillStyle = palette.goldLight;
+                    ctx.font = '600 15px Inter, sans-serif';
+                    ctx.fillText('Powered by LearnyAI  |  2027', W - leftPad, H - 48);
+                } catch (err) {
+                    console.warn('Wish card render warning:', err);
+                }
+            }
+
+            inputUserName.addEventListener('input', renderWishCardCanvas);
+            inputUserGoal.addEventListener('input', renderWishCardCanvas);
+
+            goalPresets.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    inputUserGoal.value = btn.dataset.goal || DEFAULT_GOAL;
+                    renderWishCardCanvas();
+                    studioFeedback.textContent = 'Applied 2027 goal preset.';
+                });
+            });
+
+            themeBtns.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    selectedTheme = btn.dataset.theme || 'learnyRoyal';
+                    themeBtns.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+                    renderWishCardCanvas();
+                });
+            });
+
+            formatBtns.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    selectedFormat = btn.dataset.format || 'landscape';
+                    formatBtns.forEach((b) => b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'));
+                    previewBadgeText.textContent = selectedFormat === 'square'
+                        ? 'Live High-Res Canvas Preview (1080 x 1080 PNG)'
+                        : 'Live High-Res Canvas Preview (1200 x 675 PNG)';
+                    renderWishCardCanvas();
+                });
+            });
+
+            btnDownloadCard.addEventListener('click', () => {
+                renderWishCardCanvas();
+                const filename = 'Learny-2027-Wish-Card.png';
+                try {
+                    if (cardCanvas.toBlob) {
+                        cardCanvas.toBlob((blob) => {
+                            if (!blob) {
+                                const url = cardCanvas.toDataURL('image/png');
+                                triggerDownload(url, filename);
+                                return;
+                            }
+                            const blobUrl = URL.createObjectURL(blob);
+                            triggerDownload(blobUrl, filename);
+                            setTimeout(() => URL.revokeObjectURL(blobUrl), 1500);
+                        }, 'image/png');
+                    } else {
+                        const url = cardCanvas.toDataURL('image/png');
+                        triggerDownload(url, filename);
+                    }
+                    studioFeedback.textContent = 'Downloaded Learny-2027-Wish-Card.png.';
+                } catch (err) {
+                    studioFeedback.textContent = 'Unable to export PNG in this WebView.';
+                }
+            });
+
+            function triggerDownload(href, filename) {
+                const a = document.createElement('a');
+                a.href = href;
+                a.download = filename;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+            }
+
+            btnCopyShareWish.addEventListener('click', () => {
+                const name = (inputUserName.value || DEFAULT_NAME).trim();
+                const goal = (inputUserGoal.value || DEFAULT_GOAL).trim();
+                const msg = 'Happy New Year 2027! Best wishes to ' + name + '. My 2027 Goal: "' + goal + '" — www.learny.study';
+
+                const temp = document.createElement('textarea');
+                temp.value = msg;
+                document.body.appendChild(temp);
+                temp.select();
+                try {
+                    document.execCommand('copy');
+                    copyBtnLabel.textContent = 'Copied';
+                    studioFeedback.textContent = 'Copied 2027 wish text to clipboard.';
+                } catch (e) {
+                    studioFeedback.textContent = 'Copy not supported in this WebView.';
+                }
+                document.body.removeChild(temp);
+                setTimeout(() => { copyBtnLabel.textContent = 'Copy Share Wish'; }, 2000);
+            });
+
+            btnResetStudio.addEventListener('click', () => {
+                inputUserName.value = DEFAULT_NAME;
+                inputUserGoal.value = DEFAULT_GOAL;
+                selectedTheme = 'learnyRoyal';
+                selectedFormat = 'landscape';
+                themeBtns.forEach((b) => b.setAttribute('aria-pressed', b.dataset.theme === 'learnyRoyal' ? 'true' : 'false'));
+                formatBtns.forEach((b) => b.setAttribute('aria-pressed', b.dataset.format === 'landscape' ? 'true' : 'false'));
+                previewBadgeText.textContent = 'Live High-Res Canvas Preview (1200 x 675 PNG)';
+                studioFeedback.textContent = 'Reset to default 2027 card settings.';
+                renderWishCardCanvas();
+            });
+
+            btnDownloadHtml.addEventListener('click', () => {
+                const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+                const blob = new Blob([html], { type: 'text/html' });
+                const url = URL.createObjectURL(blob);
+                triggerDownload(url, '2027.html');
+                setTimeout(() => URL.revokeObjectURL(url), 1500);
+            });
+
+            // Boot immediately + ResizeObserver + window resize
+            try {
+                initHeroGeometry();
+                renderHeroFrame(performance.now());
+                renderWishCardCanvas();
+                requestAnimationFrame(animateHero);
+            } catch (err) {
+                console.warn('Boot error:', err);
+            }
+
+            window.addEventListener('resize', () => {
+                initHeroGeometry();
+                renderHeroFrame(performance.now());
+            });
+
+            if (typeof ResizeObserver !== 'undefined' && heroCanvas.parentElement) {
+                const ro = new ResizeObserver(() => {
+                    initHeroGeometry();
+                    renderHeroFrame(performance.now());
+                });
+                ro.observe(heroCanvas.parentElement);
+            }
+        })();
+    </script>
+</body>
+</html>
