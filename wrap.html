@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Learny 2026 Wrap — Your Study Year in Review</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #6c2bd9;
+      --primary-light: #a78bfa;
+      --accent: #14b8a6;
+      --bg: #0b0718;
+      --card: rgba(255, 255, 255, 0.06);
+      --text: #ffffff;
+      --muted: rgba(255, 255, 255, 0.68);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 20% 20%, rgba(108,43,217,.35), transparent 45%),
+                  radial-gradient(circle at 80% 80%, rgba(20,184,166,.28), transparent 45%),
+                  var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 12px;
+    }
+
+    .wrap-shell {
+      position: relative;
+      width: 100%;
+      max-width: 420px;
+      height: min(92vh, 760px);
+      background: linear-gradient(165deg, rgba(25,16,52,.94), rgba(10,7,24,.97));
+      border: 1px solid rgba(255,255,255,.12);
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 28px 80px rgba(0,0,0,.6);
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* Progress bars */
+    .progress-row {
+      display: flex;
+      gap: 6px;
+      padding: 14px 16px 8px;
+      z-index: 20;
+    }
+    .progress-seg {
+      flex: 1;
+      height: 3.5px;
+      border-radius: 99px;
+      background: rgba(255,255,255,.18);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary-light), var(--accent));
+      border-radius: 99px;
+      transition: width .25s ease;
+    }
+    .progress-seg.done .progress-fill { width: 100%; }
+    .progress-seg.active .progress-fill { width: 100%; }
+
+    /* Top bar */
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 4px 16px 10px;
+      z-index: 20;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: .3px;
+    }
+    .brand-dot {
+      width: 10px; height: 10px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary-light), var(--accent));
+      box-shadow: 0 0 12px var(--primary-light);
+    }
+    .top-actions { display: flex; gap: 8px; }
+    .icon-btn {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.14);
+      background: rgba(255,255,255,.06);
+      color: #fff;
+      cursor: pointer;
+      display: grid; place-items: center;
+      font-size: 14px;
+      text-decoration: none;
+    }
+    .icon-btn:hover { background: rgba(255,255,255,.14); }
+
+    /* Slides */
+    .slides {
+      position: relative;
+      flex: 1;
+      overflow: hidden;
+    }
+    .slide {
+      position: absolute;
+      inset: 0;
+      padding: 20px 26px 96px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(24px) scale(.97);
+      pointer-events: none;
+      transition: opacity .45s ease, transform .45s cubic-bezier(.22,1,.36,1);
+    }
+    .slide.active {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      border-radius: 99px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      background: rgba(167,139,250,.16);
+      border: 1px solid rgba(167,139,250,.35);
+      color: var(--primary-light);
+      margin-bottom: 18px;
+    }
+
+    .avatar {
+      width: 96px; height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--primary-light);
+      box-shadow: 0 0 36px rgba(108,43,217,.55);
+      margin-bottom: 18px;
+    }
+
+    h1 {
+      font-size: 30px;
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 10px;
+      background: linear-gradient(135deg, #fff 20%, var(--primary-light) 70%, var(--accent) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+    h2 {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+    p.sub {
+      color: var(--muted);
+      font-size: 14px;
+      line-height: 1.5;
+      max-width: 300px;
+    }
+
+    .big-stat {
+      font-size: 68px;
+      font-weight: 900;
+      line-height: 1;
+      letter-spacing: -2px;
+      background: linear-gradient(135deg, #fff, var(--accent));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 10px 0 8px;
+    }
+    .stat-unit {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--primary-light);
+      margin-bottom: 16px;
+    }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      width: 100%;
+      margin-top: 20px;
+    }
+    .mini-card {
+      background: var(--card);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: 18px;
+      padding: 16px 12px;
+    }
+    .mini-val {
+      font-size: 24px;
+      font-weight: 800;
+      color: #fff;
+    }
+    .mini-lbl {
+      font-size: 11px;
+      color: var(--muted);
+      margin-top: 4px;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+
+    /* Summary Card Preview */
+    .summary-box {
+      width: 100%;
+      background: linear-gradient(145deg, rgba(108,43,217,.35), rgba(20,184,166,.22));
+      border: 1px solid rgba(255,255,255,.2);
+      border-radius: 22px;
+      padding: 20px 18px;
+      text-align: left;
+      margin: 14px 0 18px;
+    }
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+      font-size: 14px;
+    }
+    .summary-row:last-child { border-bottom: none; }
+    .summary-row span:first-child { color: var(--muted); }
+    .summary-row strong { color: #fff; font-weight: 800; }
+
+    /* Bottom controls */
+    .bottom-bar {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 16px 20px 20px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      background: linear-gradient(to top, rgba(10,7,24,.96) 55%, transparent);
+      z-index: 20;
+    }
+    .btn {
+      flex: 1;
+      border: none;
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: transform .15s ease, opacity .15s ease;
+    }
+    .btn:active { transform: scale(.97); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: #fff;
+      box-shadow: 0 8px 24px rgba(108,43,217,.45);
+    }
+    .btn-secondary {
+      background: rgba(255,255,255,.1);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,.14);
+      flex: 0 0 auto;
+      padding: 13px 16px;
+    }
+    .btn:disabled { opacity: .35; cursor: not-allowed; }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: #1e1b4b;
+      border: 1px solid rgba(167,139,250,.4);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 99px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      transition: all .3s ease;
+      z-index: 100;
+    }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
+
+    /* Hidden canvas for PNG export */
+    #export-canvas { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap-shell">
+    <div class="progress-row" id="progress-row"></div>
+
+    <div class="top-bar">
+      <div class="brand">
+        <span class="brand-dot"></span>
+        <span>LEARNY.STUDY <span style="opacity:.6">WRAP</span></span>
+      </div>
+      <div class="top-actions">
+        <button class="icon-btn" id="btn-download-top" title="Save Status Image"><i class="fa fa-download"></i></button>
+        <a class="icon-btn" href="index.html" title="Back to Dashboard"><i class="fa fa-times"></i></a>
+      </div>
+    </div>
+
+    <div class="slides" id="slides">
+      <!-- Slide 1: Intro -->
+      <section class="slide active" data-slide="0">
+        <span class="pill"><i class="fa fa-sparkles"></i> 2026 Study Wrap</span>
+        <img id="wrap-avatar" class="avatar" src="" alt="Profile" />
+        <h1 id="wrap-intro-title">Ready for your Wrap?</h1>
+        <p class="sub" id="wrap-intro-sub">Let's look back at the hours, focus sessions, and wins you logged on Learny.</p>
+      </section>
+
+      <!-- Slide 2: Total Hours -->
+      <section class="slide" data-slide="1">
+        <span class="pill"><i class="fa fa-clock"></i> Time Invested</span>
+        <h2>You showed up for yourself</h2>
+        <div class="big-stat" id="wrap-total-hours">0.0</div>
+        <div class="stat-unit">HOURS LOGGED</div>
+        <p class="sub" id="wrap-hours-msg">Every minute counted toward your goals.</p>
+        <div class="stat-grid">
+          <div class="mini-card">
+            <div class="mini-val" id="wrap-active-days">0</div>
+            <div class="mini-lbl">Study Days</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-val" id="wrap-avg-hours">0.0h</div>
+            <div class="mini-lbl">Avg / Day</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 3: Peak Day & Streak -->
+      <section class="slide" data-slide="2">
+        <span class="pill"><i class="fa fa-fire"></i> Consistency</span>
+        <h2>Your Streak & Peak Day</h2>
+        <div class="big-stat" id="wrap-streak">0</div>
+        <div class="stat-unit">DAY STREAK</div>
+        <div class="stat-grid">
+          <div class="mini-card">
+            <div class="mini-val" id="wrap-best-hours">0.0h</div>
+            <div class="mini-lbl">Best Day Hours</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-val" id="wrap-best-date">—</div>
+            <div class="mini-lbl">Peak Date</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 4: Pomodoro & Tasks -->
+      <section class="slide" data-slide="3">
+        <span class="pill"><i class="fa fa-bullseye"></i> Deep Focus</span>
+        <h2>Execution Mode</h2>
+        <div class="big-stat" id="wrap-pomo-count">0</div>
+        <div class="stat-unit">FOCUS SESSIONS</div>
+        <div class="stat-grid">
+          <div class="mini-card">
+            <div class="mini-val" id="wrap-pomo-mins">0m</div>
+            <div class="mini-lbl">Pomodoro Time</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-val" id="wrap-tasks-done">0</div>
+            <div class="mini-lbl">Tasks Done</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 5: Persona & Marks -->
+      <section class="slide" data-slide="4">
+        <span class="pill"><i class="fa fa-trophy"></i> Your Learner Vibe</span>
+        <h1 id="wrap-persona">Rising Scholar</h1>
+        <p class="sub" id="wrap-persona-desc">You stayed steady and kept building momentum.</p>
+        <div class="stat-grid">
+          <div class="mini-card">
+            <div class="mini-val" id="wrap-top-subject">—</div>
+            <div class="mini-lbl">Top Subject</div>
+          </div>
+          <div class="mini-card">
+            <div class="mini-val" id="wrap-avg-mark">—</div>
+            <div class="mini-lbl">Avg Mark</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Slide 6: Shareable Card -->
+      <section class="slide" data-slide="5">
+        <span class="pill"><i class="fa fa-share-nodes"></i> Share to Status</span>
+        <h2 id="wrap-share-title">My Learny Wrap</h2>
+        <div class="summary-box">
+          <div class="summary-row"><span>Student</span><strong id="sum-name">User</strong></div>
+          <div class="summary-row"><span>Total Hours</span><strong id="sum-hours">0.0h</strong></div>
+          <div class="summary-row"><span>Study Streak</span><strong id="sum-streak">0 days</strong></div>
+          <div class="summary-row"><span>Focus Sessions</span><strong id="sum-pomo">0</strong></div>
+          <div class="summary-row"><span>Tasks Completed</span><strong id="sum-tasks">0</strong></div>
+          <div class="summary-row"><span>Vibe</span><strong id="sum-persona">Rising Scholar</strong></div>
+        </div>
+        <button class="btn btn-primary" style="width:100%;flex:none" id="btn-download-card">
+          <i class="fa fa-image"></i> Download WhatsApp Status Card
+        </button>
+      </section>
+    </div>
+
+    <div class="bottom-bar">
+      <button class="btn btn-secondary" id="btn-prev"><i class="fa fa-chevron-left"></i></button>
+      <button class="btn btn-primary" id="btn-next">Next <i class="fa fa-chevron-right"></i></button>
+    </div>
+  </div>
+
+  <canvas id="export-canvas" width="1080" height="1920"></canvas>
+  <div class="toast" id="toast">Saved!</div>
+
+  <script>
+    const THEME_MAP = {
+      purple: ['#6c2bd9', '#a78bfa'],
+      red: ['#ef4444', '#fca5a5'],
+      green: ['#10b981', '#6ee7b7'],
+      blue: ['#3b82f6', '#93c5fd'],
+      yellow: ['#eab308', '#fde047']
+    };
+
+    const raw = localStorage.getItem('learny_data');
+    const data = raw ? JSON.parse(raw) : {
+      tasks: [], timeLogs: [], achievements: {}, marks: [], pomodoroSessions: [],
+      streak: 0, currentTheme: 'purple',
+      profile: { name: 'User', avatar: 'https://i.postimg.cc/QdPYLqrV/AIRetouch-20260412-135002012.png' }
+    };
+
+    const [themePrimary, themeLight] = THEME_MAP[data.currentTheme] || THEME_MAP.purple;
+    document.documentElement.style.setProperty('--primary', themePrimary);
+    document.documentElement.style.setProperty('--primary-light', themeLight);
+
+    // Compute Wrap Stats
+    const profile = data.profile || {};
+    const userName = (profile.name || 'User').trim();
+    const avatarUrl = profile.avatar || 'https://i.postimg.cc/QdPYLqrV/AIRetouch-20260412-135002012.png';
+
+    const logs = Array.isArray(data.timeLogs) ? data.timeLogs : [];
+    const totalHours = logs.reduce((s, l) => s + (Number(l.hours) || 0), 0);
+    const activeDays = logs.length;
+    const avgHours = activeDays ? totalHours / activeDays : 0;
+
+    let bestLog = { date: '—', hours: 0 };
+    logs.forEach(l => {
+      if ((Number(l.hours) || 0) > bestLog.hours) {
+        bestLog = { date: l.date || '—', hours: Number(l.hours) || 0 };
+      }
+    });
+
+    const pomoSessions = (data.pomodoroSessions || []).filter(s => s.mode === 'work');
+    const pomoCount = pomoSessions.length;
+    const pomoMins = pomoSessions.reduce((s, p) => s + (Number(p.duration) || 25), 0);
+    const tasksDone = (data.tasks || []).filter(t => t.done).length;
+    const streak = Number(data.streak) || 0;
+
+    // Marks stats
+    const marks = Array.isArray(data.marks) ? data.marks : [];
+    let avgMark = '—';
+    let topSubject = '—';
+    if (marks.length) {
+      avgMark = (marks.reduce((a, b) => a + (Number(b.m) || 0), 0) / marks.length).toFixed(1);
+      const bestMark = marks.reduce((best, cur) => (Number(cur.m) > Number(best.m) ? cur : best), marks[0]);
+      topSubject = bestMark.s || '—';
+    }
+
+    // Persona
+    let persona = 'Rising Scholar';
+    let personaDesc = 'You started building the habit—2027 is yours to level up.';
+    if (totalHours >= 100 || pomoCount >= 50) {
+      persona = 'Unstoppable Machine';
+      personaDesc = 'Pure discipline. Your focus hours put you in the elite tier.';
+    } else if (streak >= 14) {
+      persona = 'Consistency King';
+      personaDesc = 'Showing up every single day beats cramming every time.';
+    } else if (pomoCount >= 15) {
+      persona = 'Deep-Work Sniper';
+      personaDesc = 'Locked-in Pomodoro blocks are your secret weapon.';
+    } else if (tasksDone >= 10) {
+      persona = 'Checklist Crusher';
+      personaDesc = 'You turn big goals into done tasks, one tick at a time.';
+    }
+
+    // Populate UI
+    document.getElementById('wrap-avatar').src = avatarUrl;
+    document.getElementById('wrap-intro-title').textContent = `Hey ${userName}, ready?`;
+    document.getElementById('wrap-total-hours').textContent = totalHours.toFixed(1);
+    document.getElementById('wrap-active-days').textContent = activeDays;
+    document.getElementById('wrap-avg-hours').textContent = `${avgHours.toFixed(1)}h`;
+    document.getElementById('wrap-hours-msg').textContent =
+      totalHours >= 50 ? 'That is serious exam-level commitment.' :
+      totalHours > 0 ? 'Great foundation—keep stacking those hours!' :
+      'Log your first study hours on the Time page to grow this!';
+
+    document.getElementById('wrap-streak').textContent = streak;
+    document.getElementById('wrap-best-hours').textContent = `${bestLog.hours.toFixed(1)}h`;
+    document.getElementById('wrap-best-date').textContent = bestLog.date !== '—' ? bestLog.date.slice(5) : '—';
+
+    document.getElementById('wrap-pomo-count').textContent = pomoCount;
+    document.getElementById('wrap-pomo-mins').textContent = `${pomoMins}m`;
+    document.getElementById('wrap-tasks-done').textContent = tasksDone;
+
+    document.getElementById('wrap-persona').textContent = persona;
+    document.getElementById('wrap-persona-desc').textContent = personaDesc;
+    document.getElementById('wrap-top-subject').textContent = topSubject;
+    document.getElementById('wrap-avg-mark').textContent = avgMark;
+
+    document.getElementById('wrap-share-title').textContent = `${userName}'s Learny Wrap`;
+    document.getElementById('sum-name').textContent = userName;
+    document.getElementById('sum-hours').textContent = `${totalHours.toFixed(1)}h`;
+    document.getElementById('sum-streak').textContent = `${streak} days`;
+    document.getElementById('sum-pomo').textContent = pomoCount;
+    document.getElementById('sum-tasks').textContent = tasksDone;
+    document.getElementById('sum-persona').textContent = persona;
+
+    // Slide Navigation
+    const slides = [...document.querySelectorAll('.slide')];
+    const progressRow = document.getElementById('progress-row');
+    progressRow.innerHTML = slides.map(() => `<div class="progress-seg"><div class="progress-fill"></div></div>`).join('');
+    const segs = [...progressRow.querySelectorAll('.progress-seg')];
+
+    let current = 0;
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+
+    function showSlide(idx) {
+      current = Math.max(0, Math.min(slides.length - 1, idx));
+      slides.forEach((s, i) => s.classList.toggle('active', i === current));
+      segs.forEach((seg, i) => seg.classList.toggle('active', i <= current));
+      btnPrev.disabled = current === 0;
+      btnNext.innerHTML = current === slides.length - 1
+        ? '<i class="fa fa-rotate-right"></i> Replay'
+        : 'Next <i class="fa fa-chevron-right"></i>';
+    }
+
+    btnPrev.onclick = () => showSlide(current - 1);
+    btnNext.onclick = () => {
+      if (current === slides.length - 1) showSlide(0);
+      else showSlide(current + 1);
+    };
+
+    document.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') btnNext.click();
+      if (e.key === 'ArrowLeft') btnPrev.click();
+    });
+
+    showSlide(0);
+
+    // Toast helper
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      setTimeout(() => t.classList.remove('show'), 2500);
+    }
+
+    // Generate 1080x1920 WhatsApp Status / IG Story PNG
+    function downloadWrapCard() {
+      const canvas = document.getElementById('export-canvas');
+      const ctx = canvas.getContext('2d');
+      const W = 1080, H = 1920;
+
+      // Background
+      const bg = ctx.createLinearGradient(0, 0, W, H);
+      bg.addColorStop(0, '#0f0a24');
+      bg.addColorStop(0.5, '#191038');
+      bg.addColorStop(1, '#091a20');
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, W, H);
+
+      // Glows
+      const g1 = ctx.createRadialGradient(200, 320, 40, 200, 320, 520);
+      g1.addColorStop(0, themePrimary + '66');
+      g1.addColorStop(1, 'transparent');
+      ctx.fillStyle = g1;
+      ctx.fillRect(0, 0, W, H);
+
+      const g2 = ctx.createRadialGradient(880, 1520, 40, 880, 1520, 520);
+      g2.addColorStop(0, '#14b8a655');
+      g2.addColorStop(1, 'transparent');
+      ctx.fillStyle = g2;
+      ctx.fillRect(0, 0, W, H);
+
+      // Brand header
+      ctx.fillStyle = themeLight;
+      ctx.font = '800 36px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('LEARNY.STUDY • 2026 WRAP', W / 2, 160);
+
+      // Name & Persona
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 76px Inter, sans-serif';
+      ctx.fillText(userName, W / 2, 310);
+
+      ctx.fillStyle = '#14b8a6';
+      ctx.font = '700 40px Inter, sans-serif';
+      ctx.fillText(persona.toUpperCase(), W / 2, 380);
+
+      // Big Hours hero
+      ctx.fillStyle = '#ffffff';
+      ctx.font = '900 220px Inter, sans-serif';
+      ctx.fillText(totalHours.toFixed(1), W / 2, 720);
+
+      ctx.fillStyle = 'rgba(255,255,255,0.75)';
+      ctx.font = '700 44px Inter, sans-serif';
+      ctx.fillText('HOURS STUDIED', W / 2, 795);
+
+      // Stat Cards
+      const stats = [
+        { label: 'STUDY STREAK', val: `${streak} days` },
+        { label: 'FOCUS SESSIONS', val: `${pomoCount}` },
+        { label: 'ACTIVE DAYS', val: `${activeDays}` },
+        { label: 'TASKS DONE', val: `${tasksDone}` }
+      ];
+      const boxW = 420, boxH = 210, gap = 40;
+      const startX = (W - (boxW * 2 + gap)) / 2;
+      const startY = 930;
+
+      stats.forEach((st, i) => {
+        const col = i % 2;
+        const row = Math.floor(i / 2);
+        const x = startX + col * (boxW + gap);
+        const y = startY + row * (boxH + gap);
+
+        ctx.fillStyle = 'rgba(255,255,255,0.08)';
+        ctx.strokeStyle = 'rgba(255,255,255,0.18)';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.roundRect(x, y, boxW, boxH, 32);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#ffffff';
+        ctx.font = '900 68px Inter, sans-serif';
+        ctx.fillText(st.val, x + boxW / 2, y + 108);
+
+        ctx.fillStyle = 'rgba(255,255,255,0.65)';
+        ctx.font = '700 26px Inter, sans-serif';
+        ctx.fillText(st.label, x + boxW / 2, y + 160);
+      });
+
+      // Footer CTA
+      ctx.fillStyle = 'rgba(255,255,255,0.85)';
+      ctx.font = '700 36px Inter, sans-serif';
+      ctx.fillText('Track your 2027 study journey at', W / 2, 1650);
+
+      ctx.fillStyle = themeLight;
+      ctx.font = '900 56px Inter, sans-serif';
+      ctx.fillText('learny.study/2027', W / 2, 1730);
+
+      const link = document.createElement('a');
+      link.download = `learny-wrap-${userName.toLowerCase().replace(/\s+/g, '-')}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('Wrap card downloaded! Share to WhatsApp Status 🚀');
+    }
+
+    document.getElementById('btn-download-card').onclick = downloadWrapCard;
+    document.getElementById('btn-download-top').onclick = downloadWrapCard;
+  </script>
+</body>
+</html>
