@@ -3274,3 +3274,54 @@ CONVERTER NEW LAYOUT - Button below first input
     transform: translateY(105vh);
   }
 }
+/* ========================================
+   NEW BADGES - Sidebar Tag
+======================================== */
+.new-badges {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    padding: 2px 8px;
+    margin-left: auto;
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: #fff;
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(239, 68, 68, 0.4);
+    animation: newBadgesPulse 2s ease-in-out infinite;
+    position: relative;
+    flex-shrink: 0;
+}
+
+@keyframes newBadgesPulse {
+    0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 2px 8px rgba(239, 68, 68, 0.4);
+    }
+    50% {
+        transform: scale(1.08);
+        box-shadow: 0 2px 14px rgba(239, 68, 68, 0.7);
+    }
+}
+
+/* Light mode adjustment */
+body.light .new-badges {
+    background: linear-gradient(135deg, #ef4444, #dc2626);
+    color: #fff;
+}
+
+/* Hover effect on nav item */
+.nav-item a:hover .new-badges {
+    animation: none;
+    transform: scale(1.1);
+}
+
+/* Active state - hide animation to avoid distraction */
+.nav-item.active .new-badges {
+    animation: none;
+    background: linear-gradient(135deg, var(--primary), var(--primary-light));
+    box-shadow: 0 2px 8px rgba(108, 43, 217, 0.5);
+}
