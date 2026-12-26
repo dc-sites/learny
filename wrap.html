@@ -2,7 +2,8 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0718" />
   <title>Learny 2026 Wrap — Your Study Year in Review</title>
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -16,9 +17,23 @@
       --card: rgba(255, 255, 255, 0.06);
       --text: #ffffff;
       --muted: rgba(255, 255, 255, 0.68);
+      --app-height: 100dvh;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      overscroll-behavior: none;
+    }
 
     body {
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
@@ -26,40 +41,74 @@
                   radial-gradient(circle at 80% 80%, rgba(20,184,166,.28), transparent 45%),
                   var(--bg);
       color: var(--text);
-      min-height: 100vh;
+      min-height: var(--app-height);
+      height: var(--app-height);
       display: flex;
       align-items: center;
       justify-content: center;
-      overflow: hidden;
-      padding: 12px;
     }
+
+    .desktop-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      width: 100%;
+      height: 100%;
+    }
+
+    .desk-nav-btn {
+      display: none;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.18);
+      background: rgba(255,255,255,.08);
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      transition: background .2s ease, transform .15s ease, opacity .2s ease;
+    }
+    .desk-nav-btn:hover { background: rgba(255,255,255,.18); transform: scale(1.06); }
+    .desk-nav-btn:disabled { opacity: .25; cursor: not-allowed; transform: none; }
 
     .wrap-shell {
       position: relative;
       width: 100%;
-      max-width: 420px;
-      height: min(92vh, 760px);
-      background: linear-gradient(165deg, rgba(25,16,52,.94), rgba(10,7,24,.97));
-      border: 1px solid rgba(255,255,255,.12);
-      border-radius: 28px;
+      max-width: 440px;
+      height: var(--app-height);
+      max-height: none;
+      background: linear-gradient(165deg, rgba(25,16,52,.96), rgba(10,7,24,.99));
       overflow: hidden;
-      box-shadow: 0 28px 80px rgba(0,0,0,.6);
       display: flex;
       flex-direction: column;
+    }
+
+    @media (min-width: 680px) {
+      .desk-nav-btn { display: grid; place-items: center; }
+      .wrap-shell {
+        width: 420px;
+        height: min(90dvh, 760px);
+        border: 1px solid rgba(255,255,255,.14);
+        border-radius: 28px;
+        box-shadow: 0 28px 80px rgba(0,0,0,.65);
+      }
     }
 
     /* Progress bars */
     .progress-row {
       display: flex;
       gap: 6px;
-      padding: 14px 16px 8px;
-      z-index: 20;
+      padding: max(12px, env(safe-area-inset-top)) 14px 8px;
+      z-index: 30;
     }
     .progress-seg {
       flex: 1;
       height: 3.5px;
       border-radius: 99px;
-      background: rgba(255,255,255,.18);
+      background: rgba(255,255,255,.2);
       overflow: hidden;
     }
     .progress-fill {
@@ -67,69 +116,84 @@
       width: 0%;
       background: linear-gradient(90deg, var(--primary-light), var(--accent));
       border-radius: 99px;
-      transition: width .25s ease;
+      transition: none;
     }
-    .progress-seg.done .progress-fill { width: 100%; }
-    .progress-seg.active .progress-fill { width: 100%; }
 
     /* Top bar */
     .top-bar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      padding: 4px 16px 10px;
-      z-index: 20;
+      padding: 4px 14px 10px;
+      z-index: 30;
     }
     .brand {
       display: flex;
       align-items: center;
       gap: 8px;
       font-weight: 800;
-      font-size: 14px;
+      font-size: 13px;
       letter-spacing: .3px;
     }
     .brand-dot {
-      width: 10px; height: 10px; border-radius: 50%;
+      width: 9px; height: 9px; border-radius: 50%;
       background: linear-gradient(135deg, var(--primary-light), var(--accent));
       box-shadow: 0 0 12px var(--primary-light);
     }
+
     .top-actions { display: flex; gap: 8px; }
     .icon-btn {
       width: 34px; height: 34px;
       border-radius: 50%;
-      border: 1px solid rgba(255,255,255,.14);
-      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.16);
+      background: rgba(255,255,255,.08);
       color: #fff;
       cursor: pointer;
       display: grid; place-items: center;
-      font-size: 14px;
+      font-size: 13px;
       text-decoration: none;
+      transition: background .15s ease, transform .15s ease;
     }
-    .icon-btn:hover { background: rgba(255,255,255,.14); }
+    .icon-btn:hover { background: rgba(255,255,255,.16); }
+    .icon-btn:active { transform: scale(.94); }
 
     /* Slides */
     .slides {
       position: relative;
       flex: 1;
       overflow: hidden;
+      touch-action: pan-y;
     }
+    .tap-zones {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      grid-template-columns: 32% 68%;
+      z-index: 15;
+    }
+    .tap-left, .tap-right { height: 100%; cursor: pointer; }
+
     .slide {
       position: absolute;
       inset: 0;
-      padding: 20px 26px 96px;
+      padding: 18px 24px 96px;
       display: flex;
       flex-direction: column;
       justify-content: center;
       align-items: center;
       text-align: center;
       opacity: 0;
-      transform: translateY(24px) scale(.97);
+      transform: translateY(20px) scale(.98);
       pointer-events: none;
-      transition: opacity .45s ease, transform .45s cubic-bezier(.22,1,.36,1);
+      transition: opacity .35s ease, transform .35s cubic-bezier(.22,1,.36,1);
+      z-index: 10;
     }
     .slide.active {
       opacity: 1;
       transform: translateY(0) scale(1);
+    }
+    .slide[data-slide="5"].active {
+      z-index: 22;
       pointer-events: auto;
     }
 
@@ -139,30 +203,30 @@
       gap: 6px;
       padding: 6px 14px;
       border-radius: 99px;
-      font-size: 12px;
+      font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 1px;
+      letter-spacing: .9px;
       background: rgba(167,139,250,.16);
       border: 1px solid rgba(167,139,250,.35);
       color: var(--primary-light);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .avatar {
-      width: 96px; height: 96px;
+      width: 92px; height: 92px;
       border-radius: 50%;
       object-fit: cover;
       border: 3px solid var(--primary-light);
-      box-shadow: 0 0 36px rgba(108,43,217,.55);
-      margin-bottom: 18px;
+      box-shadow: 0 0 32px rgba(108,43,217,.55);
+      margin-bottom: 16px;
     }
 
     h1 {
-      font-size: 30px;
+      font-size: 29px;
       font-weight: 900;
       line-height: 1.15;
-      margin-bottom: 10px;
+      margin-bottom: 8px;
       background: linear-gradient(135deg, #fff 20%, var(--primary-light) 70%, var(--accent) 100%);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -170,97 +234,100 @@
     h2 {
       font-size: 22px;
       font-weight: 800;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
     p.sub {
       color: var(--muted);
       font-size: 14px;
-      line-height: 1.5;
+      line-height: 1.48;
       max-width: 300px;
     }
 
     .big-stat {
-      font-size: 68px;
+      font-size: 64px;
       font-weight: 900;
       line-height: 1;
       letter-spacing: -2px;
       background: linear-gradient(135deg, #fff, var(--accent));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      margin: 10px 0 8px;
+      margin: 8px 0 6px;
     }
     .stat-unit {
-      font-size: 18px;
+      font-size: 15px;
       font-weight: 700;
       color: var(--primary-light);
-      margin-bottom: 16px;
+      margin-bottom: 12px;
+      letter-spacing: .8px;
     }
 
     .stat-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 12px;
+      gap: 11px;
       width: 100%;
-      margin-top: 20px;
+      margin-top: 16px;
     }
     .mini-card {
       background: var(--card);
-      border: 1px solid rgba(255,255,255,.1);
+      border: 1px solid rgba(255,255,255,.11);
       border-radius: 18px;
-      padding: 16px 12px;
+      padding: 14px 10px;
     }
-    .mini-val {
-      font-size: 24px;
-      font-weight: 800;
-      color: #fff;
-    }
+    .mini-val { font-size: 22px; font-weight: 800; color: #fff; }
     .mini-lbl {
-      font-size: 11px;
+      font-size: 10px;
       color: var(--muted);
       margin-top: 4px;
       text-transform: uppercase;
       letter-spacing: .5px;
     }
 
-    /* Summary Card Preview */
     .summary-box {
       width: 100%;
-      background: linear-gradient(145deg, rgba(108,43,217,.35), rgba(20,184,166,.22));
+      background: linear-gradient(145deg, rgba(108,43,217,.36), rgba(20,184,166,.22));
       border: 1px solid rgba(255,255,255,.2);
-      border-radius: 22px;
-      padding: 20px 18px;
+      border-radius: 20px;
+      padding: 16px 18px;
       text-align: left;
-      margin: 14px 0 18px;
+      margin: 12px 0 14px;
     }
     .summary-row {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      padding: 8px 0;
+      padding: 7px 0;
       border-bottom: 1px solid rgba(255,255,255,.1);
-      font-size: 14px;
+      font-size: 13.5px;
     }
     .summary-row:last-child { border-bottom: none; }
     .summary-row span:first-child { color: var(--muted); }
     .summary-row strong { color: #fff; font-weight: 800; }
 
+    .share-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      width: 100%;
+    }
+
     /* Bottom controls */
     .bottom-bar {
       position: absolute;
       bottom: 0; left: 0; right: 0;
-      padding: 16px 20px 20px;
+      padding: 12px 16px max(18px, env(safe-area-inset-bottom));
       display: flex;
-      gap: 10px;
+      gap: 9px;
       align-items: center;
       justify-content: space-between;
-      background: linear-gradient(to top, rgba(10,7,24,.96) 55%, transparent);
-      z-index: 20;
+      background: linear-gradient(to top, rgba(10,7,24,.97) 62%, transparent);
+      z-index: 30;
     }
     .btn {
       flex: 1;
       border: none;
       border-radius: 14px;
-      padding: 13px 16px;
+      padding: 12px 16px;
       font-weight: 700;
       font-size: 14px;
       cursor: pointer;
@@ -276,18 +343,28 @@
       color: #fff;
       box-shadow: 0 8px 24px rgba(108,43,217,.45);
     }
+    .btn-whatsapp {
+      background: linear-gradient(135deg, #16a34a, #22c55e);
+      color: #fff;
+      box-shadow: 0 8px 22px rgba(34,197,94,.32);
+    }
     .btn-secondary {
       background: rgba(255,255,255,.1);
       color: #fff;
-      border: 1px solid rgba(255,255,255,.14);
+      border: 1px solid rgba(255,255,255,.15);
       flex: 0 0 auto;
-      padding: 13px 16px;
+      padding: 12px 15px;
+    }
+    .btn-ghost {
+      background: rgba(255,255,255,.08);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,.16);
     }
     .btn:disabled { opacity: .35; cursor: not-allowed; }
 
     .toast {
       position: fixed;
-      bottom: 24px;
+      bottom: max(22px, env(safe-area-inset-bottom));
       left: 50%;
       transform: translateX(-50%) translateY(80px);
       background: #1e1b4b;
@@ -300,137 +377,163 @@
       opacity: 0;
       transition: all .3s ease;
       z-index: 100;
+      white-space: nowrap;
     }
     .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
-    /* Hidden canvas for PNG export */
     #export-canvas { display: none; }
   </style>
 </head>
 <body>
-  <div class="wrap-shell">
-    <div class="progress-row" id="progress-row"></div>
+  <div class="desktop-stage">
+    <button class="desk-nav-btn" id="desk-prev" aria-label="Previous slide"><i class="fa fa-chevron-left"></i></button>
 
-    <div class="top-bar">
-      <div class="brand">
-        <span class="brand-dot"></span>
-        <span>LEARNY.STUDY <span style="opacity:.6">WRAP</span></span>
+    <div class="wrap-shell" id="wrap-shell">
+      <div class="progress-row" id="progress-row"></div>
+
+      <div class="top-bar">
+        <div class="brand">
+          <span class="brand-dot"></span>
+          <span>LEARNY.STUDY <span style="opacity:.6">WRAP</span></span>
+        </div>
+        <div class="top-actions">
+          <button class="icon-btn" id="btn-toggle-play" title="Pause / Resume"><i class="fa fa-pause"></i></button>
+          <button class="icon-btn" id="btn-download-top" title="Save Status Image"><i class="fa fa-download"></i></button>
+          <a class="icon-btn" href="index.html" title="Back to Dashboard"><i class="fa fa-times"></i></a>
+        </div>
       </div>
-      <div class="top-actions">
-        <button class="icon-btn" id="btn-download-top" title="Save Status Image"><i class="fa fa-download"></i></button>
-        <a class="icon-btn" href="index.html" title="Back to Dashboard"><i class="fa fa-times"></i></a>
+
+      <div class="slides" id="slides">
+        <div class="tap-zones">
+          <div class="tap-left" id="tap-left" aria-label="Previous slide"></div>
+          <div class="tap-right" id="tap-right" aria-label="Next slide"></div>
+        </div>
+
+        <!-- Slide 1: Intro -->
+        <section class="slide active" data-slide="0">
+          <span class="pill"><i class="fa fa-sparkles"></i> 2026 Study Wrap</span>
+          <img id="wrap-avatar" class="avatar" src="" alt="Profile" />
+          <h1 id="wrap-intro-title">Ready for your Wrap?</h1>
+          <p class="sub" id="wrap-intro-sub">Hold anywhere to pause • Tap sides to skip</p>
+        </section>
+
+        <!-- Slide 2: Total Hours -->
+        <section class="slide" data-slide="1">
+          <span class="pill"><i class="fa fa-clock"></i> Time Invested</span>
+          <h2>You showed up for yourself</h2>
+          <div class="big-stat" id="wrap-total-hours">0.0</div>
+          <div class="stat-unit">HOURS LOGGED</div>
+          <p class="sub" id="wrap-hours-msg">Every minute counted toward your goals.</p>
+          <div class="stat-grid">
+            <div class="mini-card">
+              <div class="mini-val" id="wrap-active-days">0</div>
+              <div class="mini-lbl">Study Days</div>
+            </div>
+            <div class="mini-card">
+              <div class="mini-val" id="wrap-avg-hours">0.0h</div>
+              <div class="mini-lbl">Avg / Day</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 3: Peak Day & Streak -->
+        <section class="slide" data-slide="2">
+          <span class="pill"><i class="fa fa-fire"></i> Consistency</span>
+          <h2>Your Streak & Peak Day</h2>
+          <div class="big-stat" id="wrap-streak">0</div>
+          <div class="stat-unit">DAY STREAK</div>
+          <div class="stat-grid">
+            <div class="mini-card">
+              <div class="mini-val" id="wrap-best-hours">0.0h</div>
+              <div class="mini-lbl">Best Day Hours</div>
+            </div>
+            <div class="mini-card">
+              <div class="mini-val" id="wrap-best-date">—</div>
+              <div class="mini-lbl">Peak Date</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 4: Pomodoro & Tasks -->
+        <section class="slide" data-slide="3">
+          <span class="pill"><i class="fa fa-bullseye"></i> Deep Focus</span>
+          <h2>Execution Mode</h2>
+          <div class="big-stat" id="wrap-pomo-count">0</div>
+          <div class="stat-unit">FOCUS SESSIONS</div>
+          <div class="stat-grid">
+            <div class="mini-card">
+              <div class="mini-val" id="wrap-pomo-mins">0m</div>
+              <div class="mini-lbl">Pomodoro Time</div>
+            </div>
+            <div class="mini-card">
+              <div class="mini-val" id="wrap-tasks-done">0</div>
+              <div class="mini-lbl">Tasks Done</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 5: Persona & Marks -->
+        <section class="slide" data-slide="4">
+          <span class="pill"><i class="fa fa-trophy"></i> Your Learner Vibe</span>
+          <h1 id="wrap-persona">Rising Scholar</h1>
+          <p class="sub" id="wrap-persona-desc">You stayed steady and kept building momentum.</p>
+          <div class="stat-grid">
+            <div class="mini-card">
+              <div class="mini-val" id="wrap-top-subject">—</div>
+              <div class="mini-lbl">Top Subject</div>
+            </div>
+            <div class="mini-card">
+              <div class="mini-val" id="wrap-avg-mark">—</div>
+              <div class="mini-lbl">Avg Mark</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Slide 6: Shareable Card -->
+        <section class="slide" data-slide="5">
+          <span class="pill"><i class="fa fa-share-nodes"></i> Share to Status</span>
+          <h2 id="wrap-share-title">My Learny Wrap</h2>
+          <div class="summary-box">
+            <div class="summary-row"><span>Student</span><strong id="sum-name">User</strong></div>
+            <div class="summary-row"><span>Total Hours</span><strong id="sum-hours">0.0h</strong></div>
+            <div class="summary-row"><span>Study Streak</span><strong id="sum-streak">0 days</strong></div>
+            <div class="summary-row"><span>Focus Sessions</span><strong id="sum-pomo">0</strong></div>
+            <div class="summary-row"><span>Tasks Completed</span><strong id="sum-tasks">0</strong></div>
+            <div class="summary-row"><span>Vibe</span><strong id="sum-persona">Rising Scholar</strong></div>
+          </div>
+          <div class="share-actions">
+            <button class="btn btn-whatsapp" id="btn-share-whatsapp">
+              <i class="fab fa-whatsapp"></i> Share WhatsApp Status
+            </button>
+            <button class="btn btn-ghost" id="btn-download-card">
+              <i class="fa fa-image"></i> Download Status Card PNG
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <div class="bottom-bar">
+        <button class="btn btn-secondary" id="btn-prev"><i class="fa fa-chevron-left"></i></button>
+        <button class="btn btn-primary" id="btn-next">Next <i class="fa fa-chevron-right"></i></button>
       </div>
     </div>
 
-    <div class="slides" id="slides">
-      <!-- Slide 1: Intro -->
-      <section class="slide active" data-slide="0">
-        <span class="pill"><i class="fa fa-sparkles"></i> 2026 Study Wrap</span>
-        <img id="wrap-avatar" class="avatar" src="" alt="Profile" />
-        <h1 id="wrap-intro-title">Ready for your Wrap?</h1>
-        <p class="sub" id="wrap-intro-sub">Let's look back at the hours, focus sessions, and wins you logged on Learny.</p>
-      </section>
-
-      <!-- Slide 2: Total Hours -->
-      <section class="slide" data-slide="1">
-        <span class="pill"><i class="fa fa-clock"></i> Time Invested</span>
-        <h2>You showed up for yourself</h2>
-        <div class="big-stat" id="wrap-total-hours">0.0</div>
-        <div class="stat-unit">HOURS LOGGED</div>
-        <p class="sub" id="wrap-hours-msg">Every minute counted toward your goals.</p>
-        <div class="stat-grid">
-          <div class="mini-card">
-            <div class="mini-val" id="wrap-active-days">0</div>
-            <div class="mini-lbl">Study Days</div>
-          </div>
-          <div class="mini-card">
-            <div class="mini-val" id="wrap-avg-hours">0.0h</div>
-            <div class="mini-lbl">Avg / Day</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Slide 3: Peak Day & Streak -->
-      <section class="slide" data-slide="2">
-        <span class="pill"><i class="fa fa-fire"></i> Consistency</span>
-        <h2>Your Streak & Peak Day</h2>
-        <div class="big-stat" id="wrap-streak">0</div>
-        <div class="stat-unit">DAY STREAK</div>
-        <div class="stat-grid">
-          <div class="mini-card">
-            <div class="mini-val" id="wrap-best-hours">0.0h</div>
-            <div class="mini-lbl">Best Day Hours</div>
-          </div>
-          <div class="mini-card">
-            <div class="mini-val" id="wrap-best-date">—</div>
-            <div class="mini-lbl">Peak Date</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Slide 4: Pomodoro & Tasks -->
-      <section class="slide" data-slide="3">
-        <span class="pill"><i class="fa fa-bullseye"></i> Deep Focus</span>
-        <h2>Execution Mode</h2>
-        <div class="big-stat" id="wrap-pomo-count">0</div>
-        <div class="stat-unit">FOCUS SESSIONS</div>
-        <div class="stat-grid">
-          <div class="mini-card">
-            <div class="mini-val" id="wrap-pomo-mins">0m</div>
-            <div class="mini-lbl">Pomodoro Time</div>
-          </div>
-          <div class="mini-card">
-            <div class="mini-val" id="wrap-tasks-done">0</div>
-            <div class="mini-lbl">Tasks Done</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Slide 5: Persona & Marks -->
-      <section class="slide" data-slide="4">
-        <span class="pill"><i class="fa fa-trophy"></i> Your Learner Vibe</span>
-        <h1 id="wrap-persona">Rising Scholar</h1>
-        <p class="sub" id="wrap-persona-desc">You stayed steady and kept building momentum.</p>
-        <div class="stat-grid">
-          <div class="mini-card">
-            <div class="mini-val" id="wrap-top-subject">—</div>
-            <div class="mini-lbl">Top Subject</div>
-          </div>
-          <div class="mini-card">
-            <div class="mini-val" id="wrap-avg-mark">—</div>
-            <div class="mini-lbl">Avg Mark</div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Slide 6: Shareable Card -->
-      <section class="slide" data-slide="5">
-        <span class="pill"><i class="fa fa-share-nodes"></i> Share to Status</span>
-        <h2 id="wrap-share-title">My Learny Wrap</h2>
-        <div class="summary-box">
-          <div class="summary-row"><span>Student</span><strong id="sum-name">User</strong></div>
-          <div class="summary-row"><span>Total Hours</span><strong id="sum-hours">0.0h</strong></div>
-          <div class="summary-row"><span>Study Streak</span><strong id="sum-streak">0 days</strong></div>
-          <div class="summary-row"><span>Focus Sessions</span><strong id="sum-pomo">0</strong></div>
-          <div class="summary-row"><span>Tasks Completed</span><strong id="sum-tasks">0</strong></div>
-          <div class="summary-row"><span>Vibe</span><strong id="sum-persona">Rising Scholar</strong></div>
-        </div>
-        <button class="btn btn-primary" style="width:100%;flex:none" id="btn-download-card">
-          <i class="fa fa-image"></i> Download WhatsApp Status Card
-        </button>
-      </section>
-    </div>
-
-    <div class="bottom-bar">
-      <button class="btn btn-secondary" id="btn-prev"><i class="fa fa-chevron-left"></i></button>
-      <button class="btn btn-primary" id="btn-next">Next <i class="fa fa-chevron-right"></i></button>
-    </div>
+    <button class="desk-nav-btn" id="desk-next" aria-label="Next slide"><i class="fa fa-chevron-right"></i></button>
   </div>
 
   <canvas id="export-canvas" width="1080" height="1920"></canvas>
   <div class="toast" id="toast">Saved!</div>
 
   <script>
+    // Stabilize Android PWA viewport height across system nav bar transitions
+    function syncViewportHeight() {
+      const h = window.visualViewport ? window.visualViewport.height : window.innerHeight;
+      document.documentElement.style.setProperty('--app-height', `${h}px`);
+    }
+    syncViewportHeight();
+    window.addEventListener('resize', syncViewportHeight);
+    window.visualViewport?.addEventListener('resize', syncViewportHeight);
+
     const THEME_MAP = {
       purple: ['#6c2bd9', '#a78bfa'],
       red: ['#ef4444', '#fca5a5'],
@@ -473,7 +576,6 @@
     const tasksDone = (data.tasks || []).filter(t => t.done).length;
     const streak = Number(data.streak) || 0;
 
-    // Marks stats
     const marks = Array.isArray(data.marks) ? data.marks : [];
     let avgMark = '—';
     let topSubject = '—';
@@ -483,7 +585,6 @@
       topSubject = bestMark.s || '—';
     }
 
-    // Persona
     let persona = 'Rising Scholar';
     let personaDesc = 'You started building the habit—2027 is yours to level up.';
     if (totalHours >= 100 || pomoCount >= 50) {
@@ -532,54 +633,167 @@
     document.getElementById('sum-tasks').textContent = tasksDone;
     document.getElementById('sum-persona').textContent = persona;
 
-    // Slide Navigation
+    // WhatsApp Status Playback Engine
+    const SLIDE_DURATION = 5500;
     const slides = [...document.querySelectorAll('.slide')];
     const progressRow = document.getElementById('progress-row');
     progressRow.innerHTML = slides.map(() => `<div class="progress-seg"><div class="progress-fill"></div></div>`).join('');
-    const segs = [...progressRow.querySelectorAll('.progress-seg')];
+    const fills = [...progressRow.querySelectorAll('.progress-fill')];
 
-    let current = 0;
     const btnPrev = document.getElementById('btn-prev');
     const btnNext = document.getElementById('btn-next');
+    const deskPrev = document.getElementById('desk-prev');
+    const deskNext = document.getElementById('desk-next');
+    const btnTogglePlay = document.getElementById('btn-toggle-play');
 
-    function showSlide(idx) {
+    let current = 0;
+    let progress = 0;
+    let isPaused = false;
+    let isHolding = false;
+    let lastTick = performance.now();
+
+    function syncPauseUI() {
+      btnTogglePlay.innerHTML = isPaused ? '<i class="fa fa-play"></i>' : '<i class="fa fa-pause"></i>';
+    }
+
+    function renderProgressBars() {
+      fills.forEach((fill, i) => {
+        if (i < current) fill.style.width = '100%';
+        else if (i === current) fill.style.width = `${(progress * 100).toFixed(2)}%`;
+        else fill.style.width = '0%';
+      });
+    }
+
+    function goToSlide(idx, resetAutoPlay = true) {
       current = Math.max(0, Math.min(slides.length - 1, idx));
+      progress = 0;
       slides.forEach((s, i) => s.classList.toggle('active', i === current));
-      segs.forEach((seg, i) => seg.classList.toggle('active', i <= current));
       btnPrev.disabled = current === 0;
+      deskPrev.disabled = current === 0;
+      deskNext.disabled = current === slides.length - 1;
       btnNext.innerHTML = current === slides.length - 1
         ? '<i class="fa fa-rotate-right"></i> Replay'
         : 'Next <i class="fa fa-chevron-right"></i>';
+      if (resetAutoPlay) isPaused = false;
+      syncPauseUI();
+      renderProgressBars();
     }
 
-    btnPrev.onclick = () => showSlide(current - 1);
-    btnNext.onclick = () => {
-      if (current === slides.length - 1) showSlide(0);
-      else showSlide(current + 1);
+    function loop(now) {
+      const dt = now - lastTick;
+      lastTick = now;
+
+      const isLastSlide = current === slides.length - 1;
+      if (!isPaused && !isHolding && !isLastSlide) {
+        progress += dt / SLIDE_DURATION;
+        if (progress >= 1) {
+          goToSlide(current + 1, false);
+        } else {
+          renderProgressBars();
+        }
+      } else if (isLastSlide) {
+        progress = 1;
+        renderProgressBars();
+      }
+
+      requestAnimationFrame(loop);
+    }
+
+    // Silent hold-to-pause (touch & mouse) + tap left/right + swipe
+    const slidesEl = document.getElementById('slides');
+    let holdStartX = 0;
+    let holdStartTime = 0;
+    let movedDuringHold = false;
+
+    function startHold(x) {
+      isHolding = true;
+      holdStartX = x;
+      holdStartTime = performance.now();
+      movedDuringHold = false;
+    }
+
+    function moveHold(x) {
+      if (!isHolding) return;
+      if (Math.abs(x - holdStartX) > 35) movedDuringHold = true;
+    }
+
+    function endHold(endX, side) {
+      if (!isHolding) return;
+      const elapsed = performance.now() - holdStartTime;
+      const dx = holdStartX - endX;
+      isHolding = false;
+
+      if (Math.abs(dx) > 45) {
+        if (dx > 0 && current < slides.length - 1) goToSlide(current + 1, false);
+        else if (dx < 0 && current > 0) goToSlide(current - 1, false);
+        return;
+      }
+
+      if (!movedDuringHold && elapsed < 260 && side) {
+        if (side === 'left' && current > 0) goToSlide(current - 1, false);
+        if (side === 'right' && current < slides.length - 1) goToSlide(current + 1, false);
+      }
+    }
+
+    document.getElementById('tap-left').addEventListener('pointerdown', e => startHold(e.clientX));
+    document.getElementById('tap-right').addEventListener('pointerdown', e => startHold(e.clientX));
+    slidesEl.addEventListener('pointermove', e => moveHold(e.clientX));
+
+    document.getElementById('tap-left').addEventListener('pointerup', e => endHold(e.clientX, 'left'));
+    document.getElementById('tap-right').addEventListener('pointerup', e => endHold(e.clientX, 'right'));
+    window.addEventListener('pointercancel', () => { isHolding = false; });
+
+    btnTogglePlay.onclick = () => {
+      if (current === slides.length - 1) {
+        goToSlide(0, true);
+        return;
+      }
+      isPaused = !isPaused;
+      syncPauseUI();
     };
 
+    const handlePrev = () => goToSlide(current - 1, false);
+    const handleNext = () => {
+      if (current === slides.length - 1) goToSlide(0, true);
+      else goToSlide(current + 1, false);
+    };
+
+    btnPrev.onclick = handlePrev;
+    btnNext.onclick = handleNext;
+    deskPrev.onclick = handlePrev;
+    deskNext.onclick = handleNext;
+
     document.addEventListener('keydown', e => {
-      if (e.key === 'ArrowRight') btnNext.click();
-      if (e.key === 'ArrowLeft') btnPrev.click();
+      if (e.key === 'ArrowRight') handleNext();
+      if (e.key === 'ArrowLeft') handlePrev();
+      if (e.key === ' ') { e.preventDefault(); btnTogglePlay.click(); }
     });
 
-    showSlide(0);
+    goToSlide(0, true);
+    requestAnimationFrame(loop);
 
-    // Toast helper
     function showToast(msg) {
       const t = document.getElementById('toast');
       t.textContent = msg;
       t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2500);
+      setTimeout(() => t.classList.remove('show'), 2800);
+    }
+
+    function getStatusCaption() {
+      return [
+        `✨ ${userName}'s Learny 2026 Study Wrap`,
+        `⏱️ ${totalHours.toFixed(1)}h studied | 🔥 ${streak}d streak | 🎯 ${pomoCount} focus sessions`,
+        `🏆 Vibe: ${persona}`,
+        `Track your 2027 journey: https://learny.study/2027`
+      ].join('\n');
     }
 
     // Generate 1080x1920 WhatsApp Status / IG Story PNG
-    function downloadWrapCard() {
+    function renderWrapCanvas() {
       const canvas = document.getElementById('export-canvas');
       const ctx = canvas.getContext('2d');
       const W = 1080, H = 1920;
 
-      // Background
       const bg = ctx.createLinearGradient(0, 0, W, H);
       bg.addColorStop(0, '#0f0a24');
       bg.addColorStop(0.5, '#191038');
@@ -587,7 +801,6 @@
       ctx.fillStyle = bg;
       ctx.fillRect(0, 0, W, H);
 
-      // Glows
       const g1 = ctx.createRadialGradient(200, 320, 40, 200, 320, 520);
       g1.addColorStop(0, themePrimary + '66');
       g1.addColorStop(1, 'transparent');
@@ -600,13 +813,11 @@
       ctx.fillStyle = g2;
       ctx.fillRect(0, 0, W, H);
 
-      // Brand header
       ctx.fillStyle = themeLight;
       ctx.font = '800 36px Inter, sans-serif';
       ctx.textAlign = 'center';
       ctx.fillText('LEARNY.STUDY • 2026 WRAP', W / 2, 160);
 
-      // Name & Persona
       ctx.fillStyle = '#ffffff';
       ctx.font = '900 76px Inter, sans-serif';
       ctx.fillText(userName, W / 2, 310);
@@ -615,7 +826,6 @@
       ctx.font = '700 40px Inter, sans-serif';
       ctx.fillText(persona.toUpperCase(), W / 2, 380);
 
-      // Big Hours hero
       ctx.fillStyle = '#ffffff';
       ctx.font = '900 220px Inter, sans-serif';
       ctx.fillText(totalHours.toFixed(1), W / 2, 720);
@@ -624,7 +834,6 @@
       ctx.font = '700 44px Inter, sans-serif';
       ctx.fillText('HOURS STUDIED', W / 2, 795);
 
-      // Stat Cards
       const stats = [
         { label: 'STUDY STREAK', val: `${streak} days` },
         { label: 'FOCUS SESSIONS', val: `${pomoCount}` },
@@ -658,7 +867,6 @@
         ctx.fillText(st.label, x + boxW / 2, y + 160);
       });
 
-      // Footer CTA
       ctx.fillStyle = 'rgba(255,255,255,0.85)';
       ctx.font = '700 36px Inter, sans-serif';
       ctx.fillText('Track your 2027 study journey at', W / 2, 1650);
@@ -667,13 +875,62 @@
       ctx.font = '900 56px Inter, sans-serif';
       ctx.fillText('learny.study/2027', W / 2, 1730);
 
-      const link = document.createElement('a');
-      link.download = `learny-wrap-${userName.toLowerCase().replace(/\s+/g, '-')}.png`;
-      link.href = canvas.toDataURL('image/png');
-      link.click();
-      showToast('Wrap card downloaded! Share to WhatsApp Status 🚀');
+      return canvas;
     }
 
+    function downloadWrapCard() {
+      const canvas = renderWrapCanvas();
+      const fileName = `learny-wrap-${userName.toLowerCase().replace(/\s+/g, '-')}.png`;
+      const link = document.createElement('a');
+      link.download = fileName;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+      showToast('Wrap card downloaded!');
+    }
+
+    async function shareWhatsAppStatus() {
+      const canvas = renderWrapCanvas();
+      const caption = getStatusCaption();
+      const fileName = `learny-wrap-${userName.toLowerCase().replace(/\s+/g, '-')}.png`;
+
+      const blob = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
+      const file = blob ? new File([blob], fileName, { type: 'image/png' }) : null;
+
+      // Direct OS share sheet (supports WhatsApp Status + image + caption on mobile PWAs)
+      if (file && navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({
+            title: `${userName}'s Learny 2026 Wrap`,
+            text: caption,
+            files: [file]
+          });
+          showToast('Shared to WhatsApp Status!');
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+
+      // Fallback for desktop / browsers that block file sharing: download PNG + copy caption + open WhatsApp text
+      if (blob) {
+        const url = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = fileName;
+        link.click();
+        setTimeout(() => URL.revokeObjectURL(url), 1500);
+      }
+
+      try {
+        await navigator.clipboard?.writeText(caption);
+      } catch (_) {}
+
+      const waUrl = `https://wa.me/?text=${encodeURIComponent(caption)}`;
+      window.open(waUrl, '_blank', 'noopener,noreferrer');
+      showToast('PNG saved & caption copied for WhatsApp!');
+    }
+
+    document.getElementById('btn-share-whatsapp').onclick = shareWhatsAppStatus;
     document.getElementById('btn-download-card').onclick = downloadWrapCard;
     document.getElementById('btn-download-top').onclick = downloadWrapCard;
   </script>
